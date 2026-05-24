@@ -26,15 +26,18 @@ async def fetch_node(node_path: str) -> str:
     if not token or not repo:
         raise Exception("Missing GITHUB_TOKEN or GITHUB_BRAIN_REPO env vars")
 
-    file_path = f"{node_path}.md"
+    # Brain files live under brain/ in the portfolio repo
+    file_path = f"brain/{node_path}.md"
     url = f"https://api.github.com/repos/{repo}/contents/{file_path}"
 
     headers = {
-        "Authorization": f"token {token}",
         "Accept": "application/vnd.github.v3+json",
         "X-GitHub-Api-Version": "2022-11-28",
         "User-Agent": "rohith-portfolio-agent",
     }
+    # Add auth only if token present (not required for public repos)
+    if token:
+        headers["Authorization"] = f"token {token}"
 
     params = {"ref": branch}
 
