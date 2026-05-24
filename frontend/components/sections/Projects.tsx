@@ -5,6 +5,38 @@ import ProjectCard from '@/components/ui/ProjectCard';
 
 const projects = [
   {
+    name: 'JournalRadar',
+    description: 'Free search engine for 30,000+ Scopus-indexed journals. AI abstract matching via pgvector + OpenAI, scope fit analysis via Claude. Live in production.',
+    longDescription: `JournalRadar solves a real problem for researchers: finding the right journal to publish in without spending hours checking APC fees, quartile rankings, scope fit, and submission timelines across dozens of publishers.
+
+Key features: full-text search across 30,000+ Scopus journals, AI Abstract Matcher (paste abstract → ranked top-10 by semantic similarity using pgvector + OpenAI embeddings), Scope Fit Analysis (Claude Haiku evaluates how well your abstract fits a specific journal's scope), 10 curated lists (CS Q1, free OA, fast acceptance, Indian researchers), journal comparison, similar journals via embeddings, crowdsourced acceptance timelines, and CSV export.
+
+Built with Next.js 16 + React 19 on Vercel, FastAPI on Railway, Supabase PostgreSQL + pgvector, and a 17-script Python data pipeline that ingests from Scimago, DOAJ, OpenAlex, and publisher PDFs. Annual automated refresh via GitHub Actions.`,
+    stack: ['Next.js 16', 'FastAPI', 'pgvector', 'OpenAI', 'Claude API', 'Supabase', 'Railway'],
+    aiQuestion: 'Tell me about JournalRadar — how does it work?',
+    github: 'https://github.com/rohithdharavathu',
+    liveUrl: 'https://frontend-omega-green-75.vercel.app',
+    featured: true,
+  },
+  {
+    name: 'PaperForge',
+    description: 'AI pipeline that turns an arXiv paper into a verified, production-ready intelligence report. 12 hours → 12 minutes.',
+    longDescription: `~500 ML papers ship per day. Senior practitioners spend 8–24 hours per paper — typing tensor shapes into notebooks, discovering reference implementations never existed. PaperForge replaces that ritual with a structured 6-stage pipeline.
+
+Stage 1 — INGEST: PDF/LaTeX → structured JSON via GROBID and NOUGAT. Equations, pseudocode, figures, tables, citations extracted and indexed.
+Stage 2 — DECOMPOSE: Parallel LangGraph agents extract problem, method, novelty, recipe, and citations into ArchitectureJSON using Claude Sonnet.
+Stage 3 — IMPLEMENT: Generated PyTorch runs inside a Modal cloud sandbox. Shapes, parameter counts, and forward pass all verified.
+Stage 4 — GRAPH: Each paper grows a concept graph. Edges encode INHERITS, IMPROVES, CONTRADICTS, REQUIRES relationships (pgvector + Neo4j).
+Stage 5 — TEARDOWN: First-principles analysis per design choice. Which claims are hand-wavy? Reproducibility scored 0–100 by Claude Opus.
+Stage 6 — SHIP: VRAM profile, inference cost, license check, missing infra, risk register. Decision-grade output.
+
+Built with LangGraph multi-agent workflows, Modal cloud sandboxes, Claude Sonnet/Opus, Supabase + pgvector + Neo4j, and a Next.js 14 + D3.js frontend.`,
+    stack: ['LangGraph', 'Modal', 'Claude API', 'Neo4j', 'pgvector', 'PyTorch', 'Next.js 14'],
+    aiQuestion: 'Explain PaperForge — what are the six stages and how does it work?',
+    github: 'https://github.com/rohithdharavathu',
+    featured: true,
+  },
+  {
     name: 'CodeSage AI',
     description: 'GitHub-native codebase intelligence system. Live code knowledge graph via tree-sitter AST parsing. Logical tree retrieval — no vector DB.',
     longDescription: `CodeSage AI is a GitHub-native codebase intelligence system that goes significantly beyond basic RAG. It builds a live code knowledge graph using tree-sitter for AST parsing, enabling structural understanding of any codebase.
@@ -70,9 +102,17 @@ export default function Projects() {
           <div className="divider mx-auto" />
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-5">
-          {projects.map((project, i) => (
+        {/* Featured projects — full width row */}
+        <div className="grid md:grid-cols-2 gap-5 mb-5">
+          {projects.filter(p => p.featured).map((project, i) => (
             <ProjectCard key={project.name} {...project} index={i} isInView={isInView} />
+          ))}
+        </div>
+
+        {/* Other projects */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-5">
+          {projects.filter(p => !p.featured).map((project, i) => (
+            <ProjectCard key={project.name} {...project} index={i + 2} isInView={isInView} />
           ))}
         </div>
       </div>
