@@ -25,15 +25,16 @@ WhatsApp Banking & Digital Journeys team.
 **Stack**: Python · SQL · Scikit-learn · NLP · AWS · Power BI · REST APIs · A/B Testing · Feature Engineering · Statistical Modeling
 
 ### Trianz — Software Product Engineer
-*June 2022 – June 2023 | Bengaluru, India*
-Infrastructure, DevOps & AI.
+*September 2024 – January 2026 | Bengaluru, India*
+AI/Cloud Infrastructure, DevOps.
 
 - Worked on infrastructure automation and DevOps tooling across AWS and Azure cloud environments
-- Built CI/CD pipeline improvements using GitHub Actions and containerized deployment with Docker and Kubernetes
+- Built CI/CD pipelines using GitLab CI/CD and containerized deployments with Docker and ECS Fargate
+- Managed cloud infrastructure with Terraform across AWS and Azure
 - Integrated ML/AI capabilities into internal product platforms, bridging data science and engineering
-- Built an Agentic AI adaptive learning system as a personal project (won internal hackathon when presented)
+- Built an Agentic AI adaptive learning system (won internal Agentic AI hackathon, September 2025)
 
-**Stack**: Python, AWS, Azure, Docker, Kubernetes, CI/CD, LangChain
+**Stack**: Python, AWS, Azure, Docker, ECS Fargate, GitLab CI/CD, Terraform, LangChain
 
 ## Personal Projects
 
