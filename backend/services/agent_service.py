@@ -23,6 +23,80 @@ FALLBACK_MESSAGE = (
 # Inline knowledge used when GitHub fetch fails for a node.
 # Keeps the agent functional even if brain repo files are missing.
 INLINE_KNOWLEDGE: dict[str, str] = {
+    "about": """
+## About Rohith Dharavathu
+
+Rohith is a Data Scientist at HDFC Bank (WhatsApp Banking & Digital Journeys team). B.Tech in Computer Science
+with AI specialization from Amrita Vishwa Vidyapeetham. Three peer-reviewed publications (IEEE, Springer).
+
+He has built JournalRadar (30,000+ Scopus journal search engine with AI abstract matching and scope fit),
+PaperForge (AI pipeline for arXiv papers — ingest/decompose/implement/verify/ship, 12 hours → 12 minutes),
+and CodeSage AI (GitHub-native codebase intelligence with live code knowledge graph).
+
+Technical focus: multi-agent architectures, logical retrieval, production ML/AI pipelines.
+Bias for doing over planning. Builds systems that serve real users at scale.
+
+Background:
+- Current Role: Data Scientist, HDFC Bank — WhatsApp Banking & Digital Journeys
+- Previous Role: Product Software Engineer, Trianz — Infrastructure, DevOps & AI
+- Education: B.Tech CS (AI specialization), Amrita Vishwa Vidyapeetham
+- Publications: 3 peer-reviewed papers (IEEE, Springer)
+- Projects: JournalRadar, PaperForge, CodeSage AI, NL-to-SQL Engine, Agentic Learning System, this portfolio
+""",
+
+    "resume": """
+## Rohith Dharavathu — Resume
+
+Contact: rohith.dharavathu.112@gmail.com | linkedin.com/in/rohith-dharavathu | github.com/rohithdharavathu | +91 9705816112
+
+Education: B.Tech Computer Science (AI Specialization), Amrita Vishwa Vidyapeetham, 2022
+
+### HDFC Bank — Data Scientist (Jan 2026 – Present)
+WhatsApp Banking & Digital Journeys team.
+- ML segmentation models across 40+ customer segments, 10M+ monthly active users
+- End-to-end automation pipeline for segment selection and API request population (saves ~3h/day)
+- Fraud detection and risk scoring — reduced false positive rate by 18%
+- Campaign CTR improved 22% via NLP personalization and A/B testing
+- Power BI dashboards for campaign KPIs and segmentation metrics
+Stack: Python, SQL, scikit-learn, NLP, AWS, Power BI, REST APIs
+
+### Trianz — Software Product Engineer (Sep 2024 – Jan 2026)
+AI/Cloud Infrastructure, DevOps.
+- AWS + Azure infrastructure automation, CI/CD pipelines
+- Docker/ECS Fargate containerized deployments
+- Hackathon winner (Agentic AI adaptive learning system, Sept 2025)
+Stack: Python, AWS, Azure, Docker, ECS Fargate, GitLab CI/CD, Terraform
+
+### Personal Projects
+- JournalRadar: 30,000+ Scopus journal search, AI abstract matching (pgvector/OpenAI), scope fit (Claude Haiku), FastAPI/Railway/Vercel. Live in production.
+- PaperForge: 6-stage arXiv paper pipeline (ingest/decompose/implement/graph/teardown/ship). Verified PyTorch, LangGraph multi-agent, Modal sandboxes. 12h→12min.
+- CodeSage AI: GitHub codebase intelligence, AST parsing, logical tree retrieval, no vector DB
+- NL-to-SQL Engine: chain-of-thought planner, LLM validator, DuckDB, Claude API
+- Agentic Learning System: adaptive learning platform, hackathon winner
+- This Portfolio: AI-native with two-call logical tree RAG agent
+
+Publications:
+1. IEEE CONECCT 2023 — Deep Learning-Based Approaches for Text Classification in NLP
+2. Springer ICICA 2023 — Intelligent Adaptive Learning Systems Using Reinforcement Learning and Knowledge Graphs
+3. IEEE CIA 2024 — Conversational AI for Financial Services: Intent Recognition and Slot Filling
+
+Skills: Python, ML/NLP, Claude API, LangChain, RAG, multi-agent, AWS, FastAPI, SQL, Docker, Next.js
+""",
+
+    "skills": """
+## Technical Skills
+
+ML/AI: Python, scikit-learn, NLP pipelines, transformers, model training, feature engineering
+GenAI: Claude API, Anthropic SDK, LangGraph, LangChain, RAG, prompt engineering, multi-agent systems
+Embeddings: OpenAI text-embedding-3-small, pgvector, semantic search
+Backend: FastAPI, Python 3.11, uvicorn, REST APIs, rate limiting
+Cloud: AWS (EC2, Lambda, ECS Fargate, S3, DynamoDB), Azure, Docker, Kubernetes, Terraform
+Database: PostgreSQL, Supabase, DuckDB, SQL, Power BI, pgvector, Neo4j
+Frontend: Next.js, React, TypeScript, Tailwind CSS
+Data: pandas, Scrapy, data pipelines, ETL
+Tools: Git, GitHub API, tree-sitter, Modal, CI/CD (GitLab, GitHub Actions)
+""",
+
     "projects/codesage": """
 ## CodeSage AI
 

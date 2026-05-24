@@ -43,6 +43,10 @@ Infrastructure, DevOps & AI.
 
 **Agentic Learning System** — Adaptive AI learning platform with multi-agent coordination (assessment, planning, curation, progress agents). Won internal hackathon.
 
+**JournalRadar** — 30,000+ Scopus journal search engine with AI abstract matching (pgvector/OpenAI), scope fit analysis (Claude Haiku), FastAPI on Railway, Next.js on Vercel. Live in production.
+
+**PaperForge** — 6-stage arXiv paper intelligence pipeline (ingest/decompose/implement/graph/teardown/ship). Generates verified PyTorch, concept knowledge graph, deployment risk register. LangGraph + Modal + Claude.
+
 **This Portfolio** — AI-native portfolio with two-call logical tree RAG agent, built entirely with Claude Code.
 
 ## Publications
