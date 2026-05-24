@@ -121,6 +121,61 @@ Vercel (frontend) + Railway (backend).
 - The AI agent speaks in Rohith's voice, grounded only in his real knowledge files.
 - CORS handled by a custom DynamicCORSMiddleware that allows any *.vercel.app subdomain.
 """,
+
+    "projects/journal-radar": """
+## JournalRadar
+
+Free search engine for 30,000+ Scopus-indexed academic journals. Live at journal-radar frontend on Vercel.
+
+### The Problem
+Researchers waste hours finding suitable journals — checking APC fees, quartile rankings, scope fit, submission timelines across dozens of publishers.
+
+### Key Features
+- Full-text search (websearch mode) across 30,000+ journals
+- AI Abstract Matcher: paste abstract → ranked top-10 journals by semantic similarity (pgvector + OpenAI text-embedding-3-small)
+- Scope Fit Analysis: Claude Haiku evaluates abstract-journal fit with caching
+- 10 curated lists (CS Q1, free OA, fast acceptance, Indian researchers)
+- Journal comparison (up to 3), similar journals via embeddings
+- Crowdsourced acceptance timelines, submission tracker, CSV export
+- Currency toggle USD/INR
+
+### Technical Stack
+- **Frontend**: Next.js 16 + React 19 + TypeScript, Tailwind 4 + shadcn/ui, deployed on Vercel
+- **API**: FastAPI + Python 3.11, deployed on Railway
+- **Database**: Supabase (PostgreSQL 15 + pgvector + Auth)
+- **AI**: OpenAI embeddings + gpt-4o-mini classification + Anthropic Claude Haiku scope fit
+- **Data pipeline**: 17 Python scripts (Scimago, DOAJ, OpenAlex, Elsevier/Springer PDFs)
+- Annual automated refresh via GitHub Actions
+
+### Current Status
+Live and deployed. 30,000+ journals indexed with embeddings. All AI features operational.
+""",
+
+    "projects/paperforge": """
+## PaperForge
+
+AI pipeline that turns an arXiv paper into a verified, production-ready intelligence report. What used to take 12 hours takes 12 minutes.
+
+### The Problem
+~500 ML papers ship per day. Senior practitioners spend 8–24 hours per paper — typing tensor shapes into notebooks, discovering reference implementations never existed.
+
+### The Six Stages
+1. **INGEST**: PDF/LaTeX → structured JSON (GROBID, NOUGAT). Equations, pseudocode, figures extracted.
+2. **DECOMPOSE**: Parallel agents extract problem, method, novelty, recipe, citations into ArchitectureJSON (LangGraph, Claude Sonnet).
+3. **IMPLEMENT**: Generated PyTorch runs in Modal sandbox. Shapes, parameter counts, forward pass verified.
+4. **GRAPH**: Concept lineage graph (INHERITS, IMPROVES, CONTRADICTS, REQUIRES edges). pgvector + Neo4j.
+5. **TEARDOWN**: First-principles analysis — why this design? Which claims are hand-wavy? Reproducibility score 0–100 (Claude Opus).
+6. **SHIP**: VRAM profile, inference cost, license, missing infra, risk register. Decision-grade output.
+
+### Tech Stack
+- **Frontend**: Next.js 14, React 18, TypeScript, Tailwind, D3.js (visualization), deployed on Vercel
+- **Pipeline**: Python, LangGraph multi-agent workflows, Modal cloud sandboxes, Claude API
+- **Database**: Supabase + pgvector, Neo4j (concept graph)
+- **Paper parsing**: GROBID, NOUGAT
+
+### Current Status
+Beta. Landing page live. Pipeline architecture complete. Core stages functional.
+""",
 }
 
 

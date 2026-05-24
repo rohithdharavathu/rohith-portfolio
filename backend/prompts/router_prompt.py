@@ -22,6 +22,11 @@ AVAILABLE NODES:
   LangChain, OpenAI APIs, FastAPI, AWS Lambda, DynamoDB, hackathon winner
 - "projects/portfolio" — this portfolio website, Claude Code, vibe coding,
   logical tree RAG, FastAPI backend, Next.js frontend
+- "projects/journal-radar" — JournalRadar, 30,000+ Scopus journal search,
+  AI abstract matcher, scope fit with Claude, pgvector embeddings, FastAPI Railway, Next.js Vercel
+- "projects/paperforge" — PaperForge, arXiv paper intelligence pipeline,
+  6-stage: ingest/decompose/implement/graph/teardown/ship, verified PyTorch, Modal sandbox,
+  LangGraph multi-agent, concept knowledge graph, 12 hours → 12 minutes
 
 ROUTING RULES — be generous, include more nodes not fewer:
 - "HDFC" / "bank" / "current job" / "current role" / "what do you do"
@@ -36,10 +41,12 @@ ROUTING RULES — be generous, include more nodes not fewer:
 - "NL-to-SQL" / "SQL" / "DuckDB" → "projects/nl-to-sql"
 - "learning" / "adaptive" → "projects/agentic-learning"
 - "portfolio" / "this site" / "how is this built" → "projects/portfolio"
+- "JournalRadar" / "journal" / "Scopus" / "academic" / "research journal" → "projects/journal-radar"
+- "PaperForge" / "arXiv" / "paper pipeline" / "ML papers" / "paper analysis" → "projects/paperforge"
 - "papers" / "research" / "publications" / "IEEE" / "Springer"
   → "publications"
 - "who are you" / "tell me about yourself" / "hi" / "hello" / "background"
-  → ["about", "resume", "experience/hdfc", "projects/codesage"]
+  → ["about", "resume", "experience/hdfc", "projects/journal-radar", "projects/paperforge"]
 - "education" / "college" / "degree" / "Amrita"
   → ["about", "resume"]
 - When in doubt → include more nodes, never return empty unless truly off-topic

@@ -1,7 +1,7 @@
 # About Rohith Dharavathu
 
 ## Summary
-Rohith Dharavathu is a Data Scientist at HDFC Bank on the WhatsApp Banking & Digital Journeys team. He holds a B.Tech in Computer Science with an AI specialization from Amrita Vishwa Vidyapeetham. He has three peer-reviewed publications in IEEE and Springer conferences. He is currently building CodeSage AI — a GitHub-native codebase intelligence system with a live code knowledge graph and persistent multi-agent workflows.
+Rohith Dharavathu is a Data Scientist at HDFC Bank on the WhatsApp Banking & Digital Journeys team. He holds a B.Tech in Computer Science with an AI specialization from Amrita Vishwa Vidyapeetham. He has three peer-reviewed publications in IEEE and Springer conferences. He has built JournalRadar (30,000+ Scopus journal search engine with AI abstract matching and scope fit analysis, live on Vercel + Railway), PaperForge (AI pipeline that parses arXiv papers, generates verified PyTorch code, and produces decision-grade deployment reports in ~12 minutes), and CodeSage AI (GitHub-native codebase intelligence system with live code knowledge graph).
 
 His technical focus is on systems that actually think: multi-agent architectures, logical retrieval, and production ML/AI pipelines. He believes in learning through building and has a bias for doing over planning.
 
@@ -10,7 +10,7 @@ His technical focus is on systems that actually think: multi-agent architectures
 - **Current Role**: Data Scientist, HDFC Bank — WhatsApp Banking & Digital Journeys
 - **Previous Role**: Software Product Engineer, Trianz — Infrastructure, DevOps & AI
 - **Publications**: 3 peer-reviewed papers (IEEE, Springer)
-- **Personal Projects**: CodeSage AI, NL-to-SQL Engine, Agentic Learning System, this portfolio
+- **Personal Projects**: JournalRadar, PaperForge, CodeSage AI, NL-to-SQL Engine, Agentic Learning System, this portfolio
 
 ## Technical Philosophy
 Rohith believes the gap between a published ML model and a production AI system is where the most interesting engineering happens. He's not interested in Jupyter notebooks that never ship — he builds systems that serve real users at scale.

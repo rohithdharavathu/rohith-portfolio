@@ -10,6 +10,7 @@ VALID_NODES = {
     "experience/hdfc", "experience/trianz",
     "projects/codesage", "projects/nl-to-sql",
     "projects/agentic-learning", "projects/portfolio",
+    "projects/journal-radar", "projects/paperforge",
 }
 
 
