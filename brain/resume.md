@@ -1,7 +1,7 @@
 # Rohith Dharavathu — Resume
 
 ## Contact
-- Email: rohithdharavathu@gmail.com
+- Email: rohith.dharavathu.112@gmail.com
 - Phone: +91-97058 16112
 - LinkedIn: linkedin.com/in/rohithdharavathu
 - GitHub: github.com/rohithdharavathu

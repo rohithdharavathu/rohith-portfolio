@@ -30,7 +30,7 @@ export default function Contact() {
   };
 
   const links = [
-    { icon: Mail,      label: 'Email',            href: 'mailto:rohithdharavathu@gmail.com',      value: 'rohithdharavathu@gmail.com',        color: '#1463ff' },
+    { icon: Mail,      label: 'Email',            href: 'mailto:rohith.dharavathu.112@gmail.com',      value: 'rohith.dharavathu.112@gmail.com',        color: '#1463ff' },
     { icon: Phone,     label: 'Phone / WhatsApp',  href: 'tel:+919705816112',                      value: '+91 97058 16112',                    color: '#00b894' },
     { icon: Link2,     label: 'LinkedIn',          href: 'https://www.linkedin.com/in/rohithdharavathu', value: 'linkedin.com/in/rohithdharavathu', color: '#00b894' },
     { icon: GitBranch, label: 'GitHub',            href: 'https://github.com/rohithdharavathu',    value: 'github.com/rohithdharavathu',        color: '#ff6b35' },
