@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ArrowRight } from 'lucide-react';
@@ -77,8 +77,8 @@ export default function AgentModal() {
           <div style={{
             height: '64px',
             flexShrink: 0,
-            background: 'linear-gradient(135deg, rgba(124,58,237,0.13), rgba(6,182,212,0.13))',
-            borderBottom: '1px solid rgba(255,255,255,0.08)',
+            background: 'linear-gradient(135deg, rgba(20,99,255,0.13), rgba(0,184,148,0.13))',
+            borderBottom: '1px solid rgba(7,17,31,0.09)',
             display: 'flex',
             alignItems: 'center',
             padding: '0 16px',
@@ -87,7 +87,7 @@ export default function AgentModal() {
             {/* RD avatar */}
             <div style={{
               width: '40px', height: '40px', borderRadius: '50%',
-              background: 'linear-gradient(135deg, #7c3aed, #06b6d4)',
+              background: 'linear-gradient(135deg, #1463ff, #00b894)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               flexShrink: 0,
               fontSize: '0.78rem', fontWeight: 800,
@@ -101,14 +101,14 @@ export default function AgentModal() {
             <div style={{ flex: 1 }}>
               <p style={{
                 fontFamily: "'Bricolage Grotesque', sans-serif",
-                fontWeight: 700, fontSize: '0.95rem', color: '#f8f8ff', lineHeight: 1.2,
+                fontWeight: 700, fontSize: '0.95rem', color: '#07111f', lineHeight: 1.2,
               }}>
                 Rohith&apos;s AI
               </p>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '2px' }}>
                 <span className="pulse-dot" style={{ width: '6px', height: '6px' }} />
-                <span style={{ fontSize: '0.68rem', color: '#22c55e', fontFamily: "'DM Mono', monospace" }}>
-                  Online · Ask me anything
+                <span style={{ fontSize: '0.68rem', color: '#00b894', fontFamily: "'DM Mono', monospace" }}>
+                  Online - Ask me anything
                 </span>
               </div>
             </div>
@@ -118,13 +118,13 @@ export default function AgentModal() {
               onClick={closeAgent}
               style={{
                 width: '32px', height: '32px', borderRadius: '8px',
-                background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)',
-                color: '#8888aa', cursor: 'pointer', display: 'flex',
+                background: 'rgba(255,255,255,0.72)', border: '1px solid rgba(7,17,31,0.09)',
+                color: '#536173', cursor: 'pointer', display: 'flex',
                 alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s',
                 flexShrink: 0,
               }}
-              onMouseEnter={(e) => { (e.currentTarget).style.background = 'rgba(255,255,255,0.1)'; (e.currentTarget).style.color = '#f8f8ff'; }}
-              onMouseLeave={(e) => { (e.currentTarget).style.background = 'rgba(255,255,255,0.05)'; (e.currentTarget).style.color = '#8888aa'; }}
+              onMouseEnter={(e) => { (e.currentTarget).style.background = 'white'; (e.currentTarget).style.color = '#07111f'; }}
+              onMouseLeave={(e) => { (e.currentTarget).style.background = 'rgba(255,255,255,0.72)'; (e.currentTarget).style.color = '#536173'; }}
             >
               <X size={16} />
             </button>
@@ -148,7 +148,7 @@ export default function AgentModal() {
               >
                 <p style={{
                   fontFamily: "'DM Mono', monospace",
-                  fontSize: '0.7rem', color: '#44445a',
+                  fontSize: '0.7rem', color: '#536173',
                   textTransform: 'uppercase', letterSpacing: '0.08em',
                   marginBottom: '4px',
                 }}>
@@ -162,11 +162,11 @@ export default function AgentModal() {
                     transition={{ delay: 0.2 + i * 0.07 }}
                     onClick={() => sendMessage(q)}
                     style={{
-                      background: 'rgba(124,58,237,0.07)',
-                      border: '1px solid rgba(124,58,237,0.25)',
+                      background: 'rgba(20,99,255,0.07)',
+                      border: '1px solid rgba(20,99,255,0.25)',
                       borderRadius: '8px',
                       padding: '9px 12px',
-                      color: '#c4b5fd',
+                      color: '#07111f',
                       fontSize: '13px',
                       fontFamily: "'Inter', sans-serif",
                       textAlign: 'left',
@@ -174,8 +174,8 @@ export default function AgentModal() {
                       transition: 'all 0.2s',
                       lineHeight: 1.4,
                     }}
-                    onMouseEnter={(e) => { (e.currentTarget).style.background = 'rgba(124,58,237,0.14)'; (e.currentTarget).style.borderColor = 'rgba(124,58,237,0.5)'; }}
-                    onMouseLeave={(e) => { (e.currentTarget).style.background = 'rgba(124,58,237,0.07)'; (e.currentTarget).style.borderColor = 'rgba(124,58,237,0.25)'; }}
+                    onMouseEnter={(e) => { (e.currentTarget).style.background = 'rgba(20,99,255,0.14)'; (e.currentTarget).style.borderColor = 'rgba(20,99,255,0.5)'; }}
+                    onMouseLeave={(e) => { (e.currentTarget).style.background = 'rgba(20,99,255,0.07)'; (e.currentTarget).style.borderColor = 'rgba(20,99,255,0.25)'; }}
                   >
                     {q}
                   </motion.button>
@@ -195,7 +195,7 @@ export default function AgentModal() {
               <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-end' }}>
                 <div style={{
                   width: '26px', height: '26px', borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #7c3aed, #06b6d4)',
+                  background: 'linear-gradient(135deg, #1463ff, #00b894)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   flexShrink: 0, fontSize: '0.58rem', fontWeight: 700, color: 'white',
                   fontFamily: "'Bricolage Grotesque', sans-serif",
@@ -203,7 +203,7 @@ export default function AgentModal() {
                   AI
                 </div>
                 <div style={{
-                  background: '#1a1a2e',
+                  background: 'rgba(255,255,255,0.82)',
                   border: '1px solid rgba(255,255,255,0.06)',
                   borderRadius: '4px 16px 16px 16px',
                   padding: '12px 16px',
@@ -214,7 +214,7 @@ export default function AgentModal() {
                       key={j}
                       animate={{ y: [0, -4, 0] }}
                       transition={{ repeat: Infinity, duration: 0.9, delay: j * 0.18 }}
-                      style={{ width: '4px', height: '4px', borderRadius: '50%', background: '#7c3aed' }}
+                      style={{ width: '4px', height: '4px', borderRadius: '50%', background: '#1463ff' }}
                     />
                   ))}
                 </div>
@@ -225,7 +225,7 @@ export default function AgentModal() {
           </div>
 
           {/* Input */}
-          <div style={{ borderTop: '1px solid rgba(255,255,255,0.07)', padding: '12px 16px', flexShrink: 0 }}>
+          <div style={{ borderTop: '1px solid rgba(7,17,31,0.09)', padding: '12px 16px', flexShrink: 0 }}>
             <form onSubmit={(e) => { e.preventDefault(); sendMessage(input); }} style={{ position: 'relative' }}>
               <input
                 ref={inputRef}
@@ -235,18 +235,18 @@ export default function AgentModal() {
                 disabled={loading}
                 style={{
                   width: '100%',
-                  background: '#1a1a2e',
-                  border: '1px solid rgba(255,255,255,0.1)',
+                  background: 'rgba(255,255,255,0.82)',
+                  border: '1px solid rgba(7,17,31,0.11)',
                   borderRadius: '12px',
                   padding: '10px 48px 10px 14px',
-                  color: '#f8f8ff',
+                  color: '#07111f',
                   fontFamily: "'Inter', sans-serif",
                   fontSize: '0.875rem',
                   outline: 'none',
                   transition: 'border-color 0.2s',
                 }}
-                onFocus={(e) => { e.target.style.borderColor = 'rgba(124,58,237,0.5)'; }}
-                onBlur={(e) => { e.target.style.borderColor = 'rgba(255,255,255,0.1)'; }}
+                onFocus={(e) => { e.target.style.borderColor = 'rgba(20,99,255,0.5)'; }}
+                onBlur={(e) => { e.target.style.borderColor = 'rgba(7,17,31,0.11)'; }}
               />
               <button
                 type="submit"
@@ -259,15 +259,15 @@ export default function AgentModal() {
                   width: '32px', height: '32px',
                   borderRadius: '50%',
                   background: input.trim() && !loading
-                    ? 'linear-gradient(135deg, #7c3aed, #06b6d4)'
-                    : 'rgba(255,255,255,0.05)',
+                    ? 'linear-gradient(135deg, #1463ff, #00b894)'
+                    : 'rgba(7,17,31,0.06)',
                   border: 'none',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   cursor: input.trim() && !loading ? 'pointer' : 'default',
                   transition: 'all 0.2s',
                 }}
               >
-                <ArrowRight size={15} color={input.trim() && !loading ? 'white' : '#44445a'} />
+                <ArrowRight size={15} color={input.trim() && !loading ? 'white' : '#536173'} />
               </button>
             </form>
           </div>
@@ -276,3 +276,5 @@ export default function AgentModal() {
     </AnimatePresence>
   );
 }
+
+

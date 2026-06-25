@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { GitBranch, Link2, Mail, Phone, Send } from 'lucide-react';
@@ -30,10 +30,10 @@ export default function Contact() {
   };
 
   const links = [
-    { icon: Mail,      label: 'Email',            href: 'mailto:rohith.dharavathu.112@gmail.com', value: 'rohith.dharavathu.112@gmail.com',   color: '#7c3aed' },
-    { icon: Phone,     label: 'Phone / WhatsApp',  href: 'tel:+919705816112',                      value: '+91 9705816112',                     color: '#22c55e' },
-    { icon: Link2,     label: 'LinkedIn',          href: 'https://www.linkedin.com/in/rohith-dharavathu', value: 'linkedin.com/in/rohith-dharavathu', color: '#06b6d4' },
-    { icon: GitBranch, label: 'GitHub',            href: 'https://github.com/rohithdharavathu',    value: 'github.com/rohithdharavathu',        color: '#8b5cf6' },
+    { icon: Mail,      label: 'Email',            href: 'mailto:rohithdharavathu@gmail.com',      value: 'rohithdharavathu@gmail.com',        color: '#1463ff' },
+    { icon: Phone,     label: 'Phone / WhatsApp',  href: 'tel:+919705816112',                      value: '+91 97058 16112',                    color: '#00b894' },
+    { icon: Link2,     label: 'LinkedIn',          href: 'https://www.linkedin.com/in/rohithdharavathu', value: 'linkedin.com/in/rohithdharavathu', color: '#00b894' },
+    { icon: GitBranch, label: 'GitHub',            href: 'https://github.com/rohithdharavathu',    value: 'github.com/rohithdharavathu',        color: '#ff6b35' },
   ];
 
   return (
@@ -48,7 +48,7 @@ export default function Contact() {
           <p className="section-label">Get In Touch</p>
           <h2 className="section-title">Contact</h2>
           <div className="divider mx-auto" />
-          <p style={{ fontFamily: "'Inter', sans-serif", color: '#8888aa', marginTop: '1rem', fontSize: '1rem' }}>
+          <p style={{ fontFamily: "'Inter', sans-serif", color: '#536173', marginTop: '1rem', fontSize: '1rem' }}>
             Always open to interesting problems.
           </p>
         </motion.div>
@@ -77,10 +77,10 @@ export default function Contact() {
                   <Icon size={17} style={{ color }} />
                 </div>
                 <div>
-                  <p style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: '0.88rem', fontWeight: 600, color: '#f8f8ff', marginBottom: '0.1rem' }}>
+                  <p style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: '0.88rem', fontWeight: 600, color: '#07111f', marginBottom: '0.1rem' }}>
                     {label}
                   </p>
-                  <p style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.7rem', color: '#44445a' }}>
+                  <p style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.7rem', color: '#536173' }}>
                     {value}
                   </p>
                 </div>
@@ -109,13 +109,13 @@ export default function Contact() {
                 required
                 className="px-4 py-3 rounded-lg text-sm"
                 style={{
-                  background: '#0d0d1a',
+                  background: 'rgba(255,255,255,0.72)',
                   border: '1px solid rgba(255,255,255,0.07)',
-                  color: '#f8f8ff',
+                  color: '#07111f',
                   fontFamily: "'Inter', sans-serif",
                   outline: 'none',
                 }}
-                onFocus={(e) => { e.target.style.borderColor = 'rgba(124,58,237,0.4)'; }}
+                onFocus={(e) => { e.target.style.borderColor = 'rgba(20,99,255,0.4)'; }}
                 onBlur={(e) => { e.target.style.borderColor = 'rgba(255,255,255,0.07)'; }}
               />
             ))}
@@ -127,13 +127,13 @@ export default function Contact() {
               rows={4}
               className="px-4 py-3 rounded-lg text-sm resize-none"
               style={{
-                background: '#0d0d1a',
+                background: 'rgba(255,255,255,0.72)',
                 border: '1px solid rgba(255,255,255,0.07)',
-                color: '#f8f8ff',
+                color: '#07111f',
                 fontFamily: "'Inter', sans-serif",
                 outline: 'none',
               }}
-              onFocus={(e) => { e.target.style.borderColor = 'rgba(124,58,237,0.4)'; }}
+              onFocus={(e) => { e.target.style.borderColor = 'rgba(20,99,255,0.4)'; }}
               onBlur={(e) => { e.target.style.borderColor = 'rgba(255,255,255,0.07)'; }}
             />
             <button
@@ -141,7 +141,7 @@ export default function Contact() {
               disabled={status === 'sending' || status === 'sent'}
               className="btn-primary justify-center"
             >
-              {status === 'sending' ? 'Sending...' : status === 'sent' ? 'Message sent ✓' : (
+              {status === 'sending' ? 'Sending...' : status === 'sent' ? 'Message sent done' : (
                 <>Send Message <Send size={15} /></>
               )}
             </button>
@@ -156,3 +156,4 @@ export default function Contact() {
     </section>
   );
 }
+

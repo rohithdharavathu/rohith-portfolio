@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import TimelineEntry from '@/components/ui/TimelineEntry';
@@ -6,33 +6,31 @@ import TimelineEntry from '@/components/ui/TimelineEntry';
 const experiences = [
   {
     company: 'HDFC Bank',
-    role: 'Data Scientist — WhatsApp Banking & Digital Journeys',
-    period: 'Jan 2026 – Present',
+    role: 'Data Scientist - Digital Journeys & WhatsApp Banking',
+    period: 'Jan 2026 - Present',
     location: 'Bengaluru, India',
     current: true,
     bullets: [
-      'Built ML segmentation models across 40+ customer segments for behavioral targeting, reaching 10M+ monthly active WhatsApp Banking users.',
-      'Designed and deployed end-to-end automation pipeline for segment selection, table preparation, and API request population — eliminating manual intervention and saving ~3 hours of daily operational effort.',
-      'Developed fraud detection and risk scoring models using anomaly detection techniques; reduced false positive rate by 18%.',
-      'Applied NLP and customer behavior analysis to drive personalization; improved campaign CTR by 22% via A/B testing and data-driven optimization.',
-      'Built interactive Power BI dashboards tracking campaign KPIs, segmentation results, and operational metrics for senior stakeholders.',
+      'Built XGBoost/LightGBM propensity scoring models over 10M+ monthly active users across 44 behavioral segments, powering WhatsApp nudge campaigns with a 3-4% customer interaction rate lift.',
+      'Engineered end-to-end campaign automation pipeline (Axiom API + SQL + Databricks), eliminating 2 hrs of daily manual processing - saving 500+ engineering hours/year.',
+      'Built an AI-powered NLP-to-SQL-to-Databricks automation POC with human SQL review, safe Spark SQL validation, Databricks sample execution, notebook generation, scheduled job creation, and audit logs.',
+      'Integrated LLM-assisted content generation (Claude API) for personalised nudge copy; deployed Power BI dashboards tracking 20+ KPIs for product heads and analytics leadership.',
     ],
-    tags: ['Python', 'SQL', 'Scikit-learn', 'NLP', 'AWS', 'Power BI', 'REST APIs', 'A/B Testing', 'Feature Engineering'],
+    tags: ['Python', 'SQL', 'XGBoost', 'LightGBM', 'Databricks', 'LangGraph', 'FastAPI', 'Claude API', 'Power BI', 'Axiom API'],
     aiQuestion: 'What did Rohith build at HDFC Bank?',
     side: 'left' as const,
   },
   {
     company: 'Trianz',
-    role: 'Product Software Engineer — AI / Cloud',
-    period: 'Sep 2024 – Jan 2026',
+    role: 'Software Product Engineer - AI/ML',
+    period: 'Sep 2024 - Dec 2025',
     location: 'Bengaluru, India',
     bullets: [
-      'Built and deployed an Agentic AI system using LLMs and LangChain to generate personalized employee learning paths — won Trianz internal AI Hackathon (Sept 2025).',
-      'Engineered AWS cloud infrastructure for the Concierto Migrate platform using Terraform and AWS CloudFormation; designed GitLab CI/CD pipelines for blue/green deployments.',
-      'Containerized microservices using Docker and orchestrated workloads on ECS Fargate; built Python and Boto3 automation scripts for data validation and post-migration testing.',
-      'Led cloud migration readiness assessments integrating AWS Migration Hub, DMS, EC2, S3, and Lambda.',
+      'Architected Adaptive LMS: production multi-agent AI system with LangChain orchestration on AWS ECS + Azure DevOps CI/CD - closed-loop agentic pipeline (Planner -> Retriever -> Assessor).',
+      'Built agentic RAG pipeline retrieving learner proficiency from database, updating knowledge graph dynamically - personalised content routing reduced course completion cycles by 35%.',
+      'Recognised as top internal AI innovation across engineering org; first end-to-end production agentic LLM system shipped at Trianz.',
     ],
-    tags: ['Python', 'LangChain', 'OpenAI APIs', 'AWS', 'Terraform', 'Docker', 'GitLab CI/CD', 'FastAPI', 'DynamoDB'],
+    tags: ['Python', 'LangChain', 'LangGraph', 'AWS ECS', 'Azure DevOps', 'Docker', 'FastAPI'],
     aiQuestion: 'What did Rohith build at Trianz?',
     side: 'right' as const,
   },
@@ -57,7 +55,7 @@ export default function Experience() {
         </motion.div>
 
         <div className="relative">
-          {/* Violet→cyan timeline line */}
+          {/* Violet->cyan timeline line */}
           <div
             className="absolute hidden md:block"
             style={{
@@ -65,7 +63,7 @@ export default function Experience() {
               transform: 'translateX(-50%)',
               top: 0, bottom: 0,
               width: '1px',
-              background: 'linear-gradient(180deg, transparent, #7c3aed 15%, #06b6d4 85%, transparent)',
+              background: 'linear-gradient(180deg, transparent, #1463ff 15%, #00b894 85%, transparent)',
             }}
           />
 
@@ -76,28 +74,28 @@ export default function Experience() {
                 <div className="md:hidden card-base card-top-border" style={{ padding: '24px' }}>
                   <div className="flex items-start justify-between gap-3 mb-3">
                     <div>
-                      <h3 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: '1.2rem', fontWeight: 700, color: '#f8f8ff', marginBottom: '0.25rem' }}>
+                      <h3 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontSize: '1.2rem', fontWeight: 700, color: '#07111f', marginBottom: '0.25rem' }}>
                         {exp.company}
                       </h3>
-                      <p style={{ color: '#06b6d4', fontSize: '0.88rem', fontWeight: 500, fontFamily: "'Inter', sans-serif" }}>
+                      <p style={{ color: '#00b894', fontSize: '0.88rem', fontWeight: 500, fontFamily: "'Inter', sans-serif" }}>
                         {exp.role}
                       </p>
                     </div>
                     {exp.current && (
                       <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full flex-shrink-0"
-                        style={{ background: 'rgba(34,197,94,0.09)', border: '1px solid rgba(34,197,94,0.28)', fontSize: '0.68rem', color: '#22c55e', fontFamily: "'DM Mono', monospace" }}>
+                        style={{ background: 'rgba(0,184,148,0.09)', border: '1px solid rgba(0,184,148,0.28)', fontSize: '0.68rem', color: '#00b894', fontFamily: "'DM Mono', monospace" }}>
                         <span className="pulse-dot" style={{ width: '6px', height: '6px' }} />
                         Current
                       </span>
                     )}
                   </div>
-                  <p style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.72rem', color: '#44445a', marginBottom: '16px' }}>
-                    {exp.period} · {exp.location}
+                  <p style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.72rem', color: '#536173', marginBottom: '16px' }}>
+                    {exp.period} - {exp.location}
                   </p>
                   <ul className="flex flex-col gap-3 mb-4">
                     {exp.bullets.map((b, j) => (
-                      <li key={j} className="flex gap-2.5" style={{ fontSize: '0.875rem', color: '#8888aa', fontFamily: "'Inter', sans-serif", lineHeight: 1.65 }}>
-                        <span style={{ color: '#7c3aed', flexShrink: 0, marginTop: '0.25rem' }}>▸</span>
+                      <li key={j} className="flex gap-2.5" style={{ fontSize: '0.875rem', color: '#536173', fontFamily: "'Inter', sans-serif", lineHeight: 1.65 }}>
+                        <span style={{ color: '#1463ff', flexShrink: 0, marginTop: '0.25rem' }}>{'>'}</span>
                         {b}
                       </li>
                     ))}
@@ -116,3 +114,5 @@ export default function Experience() {
     </section>
   );
 }
+
+

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
@@ -20,16 +20,24 @@ const publications = [
   },
   {
     title: 'Comparative Analysis of Speech Synthesis Models',
-    venue: 'IEEE Symposium Series on Computational Intelligence (SSCI)',
+    venue: 'Springer SSCI 2023 [Scopus / Web of Science]',
     year: '2023',
-    type: 'IEEE',
-    link: 'https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=Comparative+Analysis+Speech+Synthesis+SSCI+2023',
+    type: 'Springer',
+    link: 'https://link.springer.com/search?query=Comparative+Analysis+Speech+Synthesis+SSCI+2023',
+  },
+  {
+    title: 'DevOps Automation using NLP & GenAI',
+    venue: 'Indian Patent Application No. 202541062271 - Filed Jun 2025',
+    year: '2025',
+    type: 'Patent',
+    link: 'https://ipindia.gov.in',
   },
 ];
 
 const typeColors: Record<string, { color: string; bg: string; border: string }> = {
-  IEEE: { color: '#06b6d4', bg: 'rgba(6,182,212,0.08)', border: 'rgba(6,182,212,0.25)' },
-  Springer: { color: '#f59e0b', bg: 'rgba(245,158,11,0.08)', border: 'rgba(245,158,11,0.25)' },
+  IEEE: { color: '#00b894', bg: 'rgba(0,184,148,0.08)', border: 'rgba(0,184,148,0.25)' },
+  Springer: { color: '#ff6b35', bg: 'rgba(255,107,53,0.08)', border: 'rgba(255,107,53,0.25)' },
+  Patent: { color: '#00b894', bg: 'rgba(0,184,148,0.08)', border: 'rgba(0,184,148,0.25)' },
 };
 
 export default function Publications() {
@@ -52,7 +60,7 @@ export default function Publications() {
 
         <div className="flex flex-col gap-4 max-w-3xl mx-auto">
           {publications.map((pub, i) => {
-            const tc = typeColors[pub.type] ?? { color: '#8888aa', bg: 'rgba(136,136,170,0.08)', border: 'rgba(136,136,170,0.25)' };
+            const tc = typeColors[pub.type] ?? { color: '#536173', bg: 'rgba(136,136,170,0.08)', border: 'rgba(136,136,170,0.25)' };
             return (
               <motion.div
                 key={i}
@@ -63,20 +71,20 @@ export default function Publications() {
                 style={{ padding: '24px' }}
               >
                 <div className="flex items-start gap-4">
-                  {/* Year — prominent */}
+                  {/* Year - prominent */}
                   <div
                     className="flex-shrink-0 flex flex-col items-center justify-center rounded-xl"
                     style={{
                       width: '56px',
                       minWidth: '56px',
-                      background: 'rgba(124,58,237,0.08)',
-                      border: '1px solid rgba(124,58,237,0.2)',
+                      background: 'rgba(20,99,255,0.08)',
+                      border: '1px solid rgba(20,99,255,0.2)',
                       padding: '10px 0',
                     }}
                   >
                     <span style={{
                       fontFamily: "'Bricolage Grotesque', sans-serif",
-                      fontSize: '1.1rem', fontWeight: 800, color: '#7c3aed', lineHeight: 1,
+                      fontSize: '1.1rem', fontWeight: 800, color: '#1463ff', lineHeight: 1,
                     }}>
                       {pub.year}
                     </span>
@@ -96,7 +104,7 @@ export default function Publications() {
 
                     <h3 style={{
                       fontFamily: "'Bricolage Grotesque', sans-serif",
-                      fontSize: '1rem', fontWeight: 600, color: '#f8f8ff',
+                      fontSize: '1rem', fontWeight: 600, color: '#07111f',
                       lineHeight: 1.45, marginBottom: '0.5rem',
                     }}>
                       {pub.title}
@@ -104,7 +112,7 @@ export default function Publications() {
 
                     <p style={{
                       fontFamily: "'Inter', sans-serif",
-                      fontSize: '0.82rem', color: '#8888aa',
+                      fontSize: '0.82rem', color: '#536173',
                       marginBottom: '14px', lineHeight: 1.5,
                     }}>
                       {pub.venue}
@@ -116,12 +124,12 @@ export default function Publications() {
                       rel="noopener noreferrer"
                       className="flex items-center gap-1.5"
                       style={{
-                        fontSize: '0.78rem', color: '#44445a',
+                        fontSize: '0.78rem', color: '#536173',
                         textDecoration: 'none', fontFamily: "'Inter', sans-serif",
                         transition: 'color 0.2s', width: 'fit-content',
                       }}
-                      onMouseEnter={(e) => ((e.currentTarget).style.color = '#8888aa')}
-                      onMouseLeave={(e) => ((e.currentTarget).style.color = '#44445a')}
+                      onMouseEnter={(e) => ((e.currentTarget).style.color = '#536173')}
+                      onMouseLeave={(e) => ((e.currentTarget).style.color = '#536173')}
                     >
                       View Paper <ExternalLink size={12} />
                     </a>
@@ -135,3 +143,4 @@ export default function Publications() {
     </section>
   );
 }
+

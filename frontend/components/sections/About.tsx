@@ -1,125 +1,71 @@
-'use client';
+﻿'use client';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
-import StatCard from '@/components/ui/StatCard';
 
-const stats = [
-  { value: '3', label: 'IEEE/Springer Publications', icon: '📄' },
-  { value: '2+', label: 'Years in AI & ML', icon: '⚡' },
-  { value: '5+', label: 'AI Systems Built', icon: '🤖' },
+const layers = [
+  { k: '01', title: 'Model behavior', body: 'Prompt systems, structured outputs, retry paths, and failure-aware routing.' },
+  { k: '02', title: 'Knowledge layer', body: 'Verified SQL blocks, table metadata, examples, glossary, BM25/vector retrieval.' },
+  { k: '03', title: 'Execution boundary', body: 'SQLGlot validation, Databricks MCP calls, notebooks, scheduled jobs, audit logs.' },
+  { k: '04', title: 'Product trust', body: 'Human approvals, result review, observability, cost traces, fallback paths.' },
+];
+
+const facts = [
+  ['10M+', 'monthly users touched by ML workflows'],
+  ['44', 'behavioral segments modeled'],
+  ['3', 'IEEE/Springer publications'],
+  ['1', 'filed GenAI patent'],
 ];
 
 export default function About() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
 
-  const fade = (delay = 0) => ({
-    initial: { opacity: 0, y: 40 },
-    animate: isInView ? { opacity: 1, y: 0 } : {},
-    transition: { duration: 0.7, delay },
-  });
-
   return (
     <section id="about" className="section-padding" ref={ref}>
       <div className="section-container">
-        <motion.div {...fade()} >
-          <p className="section-label">Who I Am</p>
-          <h2 className="section-title">About Me</h2>
-          <div className="divider" />
-        </motion.div>
+        <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-8 lg:gap-10 items-start">
+          <motion.div initial={{ opacity: 0, y: 28 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6 }} className="lg:sticky lg:top-24">
+            <p className="section-label">Operating Profile</p>
+            <h2 className="section-title" style={{ maxWidth: 540 }}>I work where LLM output meets real execution.</h2>
+            <p style={{ color: '#536173', lineHeight: 1.8, maxWidth: 540 }}>
+              My strongest surface is the space between model reasoning and production constraints: schema ambiguity, review workflows, data contracts, tool calls, deployment, latency, cost, and observability.
+            </p>
 
-        <div className="grid md:grid-cols-5 gap-12 items-start mt-8">
-          {/* Left — avatar + stats */}
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.15 }}
-            className="md:col-span-2 flex flex-col items-center md:items-start gap-6"
-          >
-            {/* Animated ring avatar */}
-            <div className="avatar-ring-outer">
-              <div className="avatar-inner">
-                <div
-                  className="w-44 h-44 rounded-full flex items-center justify-center"
-                  style={{
-                    background: '#0f0f1a',
-                    fontSize: '3rem',
-                    fontFamily: "'Bricolage Grotesque', sans-serif",
-                    fontWeight: 800,
-                    color: '#7c3aed',
-                  }}
-                >
-                  RD
-                </div>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 gap-3 w-full">
-              {stats.map((stat, i) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ delay: 0.35 + i * 0.1 }}
-                >
-                  <StatCard {...stat} />
+            <div className="grid grid-cols-2 gap-3 mt-7">
+              {facts.map(([value, label], i) => (
+                <motion.div key={label} initial={{ opacity: 0, y: 16 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.15 + i * 0.07 }} className="card-base" style={{ padding: '18px 16px' }}>
+                  <p className="gradient-text" style={{ fontSize: '1.9rem', fontWeight: 900, fontFamily: "'Bricolage Grotesque', sans-serif", lineHeight: 1 }}>{value}</p>
+                  <p style={{ color: '#536173', fontFamily: "'DM Mono', monospace", fontSize: '0.68rem', lineHeight: 1.45, marginTop: 8 }}>{label}</p>
                 </motion.div>
               ))}
             </div>
           </motion.div>
 
-          {/* Right — story */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.22 }}
-            className="md:col-span-3"
-          >
-            <div className="flex flex-col gap-5" style={{ color: '#8888aa', fontFamily: "'Inter', sans-serif", lineHeight: 1.8 }}>
-              <p>
-                I&apos;m a Data Scientist at{' '}
-                <span style={{ color: '#f8f8ff', fontWeight: 500 }}>HDFC Bank</span> on the WhatsApp Banking & Digital Journeys team — building ML segmentation models, fraud detection systems, and data-driven pipelines reaching{' '}
-                <span style={{ color: '#a78bfa', fontWeight: 500 }}>10M+ monthly active users</span>. I graduated from{' '}
-                <span style={{ color: '#f8f8ff', fontWeight: 500 }}>Amrita Vishwa Vidyapeetham</span> with a B.Tech in Computer Science specializing in AI.
-              </p>
-              <p>
-                Before HDFC, I was at{' '}
-                <span style={{ color: '#f8f8ff', fontWeight: 500 }}>Trianz</span> as a Product Software Engineer across AI and Cloud. I built an Agentic AI adaptive learning system that won an internal hackathon — that project sparked my obsession with multi-agent architectures.
-              </p>
-              <p>
-                I&apos;ve published{' '}
-                <span style={{ color: '#06b6d4', fontWeight: 500 }}>three peer-reviewed papers</span> at IEEE and Springer. I believe the gap between a published model and a production system is where the most interesting engineering happens.
-              </p>
-              <p>
-                Right now I&apos;m building{' '}
-                <span style={{ color: '#a78bfa', fontWeight: 500 }}>CodeSage AI</span> — a GitHub-native codebase intelligence system with a live knowledge graph using AST parsing and logical tree retrieval. No vector databases. Just structured reasoning over code.
-              </p>
-              <p style={{ color: '#44445a', fontSize: '0.92rem' }}>
-                Bias for <em style={{ color: '#6666aa', fontStyle: 'italic' }}>doing over planning</em>. The best way to understand a system is to build one.
-              </p>
-            </div>
+          <div className="grid gap-4">
+            {layers.map((layer, i) => {
+              const active = i === 2;
+              const accent = active ? '#ff6b35' : ['#1463ff', '#00b894', '#ff6b35', '#6d5dfc'][i];
+              return (
+                <motion.div key={layer.title} initial={{ opacity: 0, x: 28 }} animate={isInView ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.5, delay: i * 0.1 }} className="card-base" style={{ padding: '22px', display: 'grid', gridTemplateColumns: '76px 1fr', gap: 18, alignItems: 'start' }}>
+                  <div style={{ fontFamily: "'DM Mono', monospace", color: accent, border: `1px solid ${accent}33`, background: `${accent}10`, borderRadius: 18, padding: '13px 0', textAlign: 'center', fontWeight: 800 }}>
+                    {layer.k}
+                  </div>
+                  <div>
+                    <h3 style={{ fontSize: '1.22rem', marginBottom: 8, color: '#07111f' }}>{layer.title}</h3>
+                    <p style={{ color: '#536173', lineHeight: 1.7 }}>{layer.body}</p>
+                  </div>
+                </motion.div>
+              );
+            })}
 
-            <div className="flex flex-wrap gap-3 mt-8">
-              {[
-                { label: 'GitHub', href: 'https://github.com/rohithdharavathu' },
-                { label: 'LinkedIn', href: 'https://www.linkedin.com/in/rohith-dharavathu' },
-                { label: 'Google Scholar', href: 'https://scholar.google.com/scholar?q=Rohith+Dharavathu' },
-              ].map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-secondary"
-                  style={{ padding: '0.5rem 1.25rem', fontSize: '0.85rem' }}
-                >
-                  {link.label} ↗
-                </a>
-              ))}
-            </div>
-          </motion.div>
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.48 }} style={{ padding: '24px', border: '1px solid rgba(0,184,148,0.22)', background: 'linear-gradient(135deg, rgba(0,184,148,0.1), rgba(20,99,255,0.055))', borderRadius: 28, boxShadow: '0 22px 70px rgba(31,48,71,0.1)' }}>
+              <p style={{ color: '#00b894', fontFamily: "'DM Mono', monospace", fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 8 }}>role signal</p>
+              <p style={{ color: '#07111f', fontWeight: 800, fontSize: '1.08rem', lineHeight: 1.55 }}>I do not position myself as a prompt-only builder. I want to own the AI system surface: planning, retrieval, backend APIs, safety gates, evaluations, and production behavior.</p>
+            </motion.div>
+          </div>
         </div>
       </div>
     </section>
   );
 }
+

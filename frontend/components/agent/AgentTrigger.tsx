@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAgent } from './AgentContext';
@@ -47,10 +47,10 @@ export default function AgentTrigger() {
             height: '56px',
             padding: '0 18px',
             borderRadius: '28px',
-            background: 'linear-gradient(135deg, #7c3aed, #06b6d4)',
+            background: 'linear-gradient(135deg, #1463ff, #00b894)',
             border: 'none',
             cursor: 'pointer',
-            boxShadow: glowing ? undefined : '0 0 24px rgba(124,58,237,0.5), 0 8px 32px rgba(0,0,0,0.4)',
+            boxShadow: glowing ? undefined : '0 0 24px rgba(20,99,255,0.5), 0 8px 32px rgba(0,0,0,0.4)',
           }}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
@@ -103,3 +103,4 @@ export default function AgentTrigger() {
     </AnimatePresence>
   );
 }
+

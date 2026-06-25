@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { motion } from 'framer-motion';
 import ReactMarkdown from 'react-markdown';
 
@@ -26,7 +26,7 @@ export default function ChatMessage({ role, content, isStreaming }: ChatMessageP
       {!isUser && (
         <div style={{
           width: '26px', height: '26px', borderRadius: '50%',
-          background: 'linear-gradient(135deg, #7c3aed, #06b6d4)',
+          background: 'linear-gradient(135deg, #1463ff, #00b894)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           flexShrink: 0, fontSize: '0.58rem', fontWeight: 700, color: 'white',
           fontFamily: "'Bricolage Grotesque', sans-serif",
@@ -44,14 +44,14 @@ export default function ChatMessage({ role, content, isStreaming }: ChatMessageP
           lineHeight: 1.6,
           fontFamily: "'Inter', sans-serif",
           ...(isUser ? {
-            background: 'linear-gradient(135deg, #7c3aed, #5b21b6)',
+            background: 'linear-gradient(135deg, #1463ff, #047857)',
             color: 'white',
             borderRadius: '16px 16px 4px 16px',
           } : {
-            background: '#1a1a2e',
-            color: '#f0f0ff',
+            background: 'rgba(255,255,255,0.78)',
+            color: '#07111f',
             borderRadius: '4px 16px 16px 16px',
-            border: '1px solid rgba(255,255,255,0.06)',
+            border: '1px solid rgba(7,17,31,0.09)',
           }),
         }}
       >
@@ -61,8 +61,8 @@ export default function ChatMessage({ role, content, isStreaming }: ChatMessageP
           <ReactMarkdown
             components={{
               p: ({ children }) => <p style={{ margin: '0 0 0.5em 0', lineHeight: 1.65 }}>{children}</p>,
-              strong: ({ children }) => <strong style={{ color: '#ffffff', fontWeight: 600 }}>{children}</strong>,
-              em: ({ children }) => <em style={{ color: '#c8d8f0' }}>{children}</em>,
+              strong: ({ children }) => <strong style={{ color: '#07111f', fontWeight: 700 }}>{children}</strong>,
+              em: ({ children }) => <em style={{ color: '#536173' }}>{children}</em>,
               ul: ({ children }) => <ul style={{ margin: '0.4em 0', paddingLeft: '1.25em', listStyleType: 'disc' }}>{children}</ul>,
               ol: ({ children }) => <ol style={{ margin: '0.4em 0', paddingLeft: '1.25em' }}>{children}</ol>,
               li: ({ children }) => <li style={{ marginBottom: '0.2em', lineHeight: 1.6 }}>{children}</li>,
@@ -70,11 +70,11 @@ export default function ChatMessage({ role, content, isStreaming }: ChatMessageP
                 <code style={{
                   fontFamily: "'DM Mono', monospace",
                   fontSize: '0.82em',
-                  background: 'rgba(124,58,237,0.12)',
-                  border: '1px solid rgba(124,58,237,0.2)',
+                  background: 'rgba(20,99,255,0.12)',
+                  border: '1px solid rgba(20,99,255,0.2)',
                   borderRadius: '4px',
                   padding: '0.1em 0.4em',
-                  color: '#c4b5fd',
+                  color: '#07111f',
                 }}>
                   {children}
                 </code>
@@ -89,3 +89,5 @@ export default function ChatMessage({ role, content, isStreaming }: ChatMessageP
     </motion.div>
   );
 }
+
+

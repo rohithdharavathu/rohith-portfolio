@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { Component, ReactNode } from 'react';
 
 interface Props {
@@ -34,3 +34,4 @@ export default class ErrorBoundary extends Component<Props, State> {
     return this.props.children;
   }
 }
+

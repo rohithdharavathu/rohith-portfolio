@@ -1,48 +1,52 @@
 # CodeSage AI
 
 ## What It Is
-CodeSage AI is a personal project — a GitHub-native codebase intelligence system built out of curiosity about what real code understanding could look like. It goes significantly beyond basic RAG by treating code structurally rather than as plain text.
+CodeSage AI is a GitHub-native codebase intelligence system. It goes beyond standard RAG by treating code structurally and introducing UDIR — a novel agentic retrieval algorithm.
+
+**Live**: [github.com/rohithdharavathu/Codesage-test](https://github.com/rohithdharavathu/Codesage-test)
 
 ## The Problem It Solves
-Existing code AI tools treat code as text. They do well at autocompletion but poorly at understanding system architecture, cross-file dependencies, and impact analysis. CodeSage is designed for questions like:
+Existing code AI tools treat code as plain text. They work for autocomplete but fail at architectural understanding, cross-file impact analysis, and knowledge-gap-aware reasoning. CodeSage is designed for questions like:
 - "What functions call this method?"
 - "If I change this data structure, what breaks?"
-- "What's the architectural pattern in this module?"
 - "Explain how the authentication flow works across these five files."
 
 ## Technical Architecture
 
-### Live Code Knowledge Graph
-- Uses **tree-sitter** for AST (Abstract Syntax Tree) parsing across multiple languages
-- Builds a graph where nodes are code entities (functions, classes, modules, variables) and edges are relationships (calls, imports, extends, uses)
-- Graph stored in memory using **NetworkX** for fast traversal
-- Rebuilt on each analysis or incrementally updated on git changes
+### UDIR — Uncertainty-Driven Iterative Retrieval (Novel Algorithm)
+UDIR differentiates CodeSage from FLARE, Self-RAG, and IRCoT:
+- LLM self-tags uncertain spans in its own output using XML markers
+- Only those tagged spans trigger targeted BM25 retrieval — not the full query
+- Retrieved context fills knowledge gaps iteratively until convergence
+- No fine-tuning or logprob access required
+- Result: surgical, minimal-context retrieval that scales to large codebases
 
-### Logical Tree Retrieval
-Instead of vector similarity search, CodeSage uses logical tree retrieval:
-- Parses the query to understand what structural information is needed
-- Traverses the knowledge graph to fetch precisely relevant nodes
-- Returns structured context rather than approximate nearest neighbors
-- More precise for code analysis than embedding-based approaches
+### Code Knowledge Graph
+- **tree-sitter** AST parsing across multiple languages
+- **pgvector** semantic index over code entities
+- **NetworkX** knowledge graph: nodes = functions/classes/modules, edges = calls/imports/extends
+- Rebuilt on analysis or incrementally updated on git changes
 
-### Persistent Multi-Agent Workflows
-- **Orchestrator Agent**: Understands the user's question and plans the analysis
-- **Parser Agent**: Handles AST parsing and graph construction
-- **Retrieval Agent**: Traverses the knowledge graph for relevant context
-- **Answer Agent**: Synthesizes findings into clear explanations
+### LangGraph Multi-Agent System
+Four specialised agents in a stateful LangGraph workflow:
+- **Planner** — understands query, plans retrieval strategy
+- **Retriever** — traverses knowledge graph + BM25 for gap filling
+- **Analyzer** — synthesises retrieved context into structured findings
+- **PR Review** — reviews code diffs against knowledge graph context
 
-### Stack
+### API & Streaming
+- **FastAPI** backend with SSE (Server-Sent Events) streaming
+- Real-time output from LangGraph workflow nodes
+
+## Stack
 - **Python** — core engine
-- **tree-sitter** — AST parsing (supports Python, JS, TypeScript, Go, Rust, more)
-- **FastAPI** — backend API
+- **tree-sitter** — AST parsing (Python, JS, TypeScript, Go, Rust)
+- **pgvector** — semantic index
+- **NetworkX** — knowledge graph
+- **LangGraph** — multi-agent orchestration
+- **FastAPI + SSE** — streaming API
 - **Claude API** — LLM for all agent reasoning
-- **GitHub API** — repository access and file fetching
-- **NetworkX** — knowledge graph data structures
+- **GitHub API** — repository access
 
-## Current Status
-Phase 1 (current): AST parsing engine and graph core. Parsing Python and JavaScript codebases, building the knowledge graph, basic traversal queries.
-
-Phase 2 (planned): Multi-agent orchestration layer, persistent workflows, natural language query interface.
-
-## Why I Built It
-I wanted to understand whether code could be reasoned about structurally rather than semantically. The knowledge graph approach means the system can answer architectural questions that pure embedding search cannot. It's a personal exploration into what real code intelligence looks like — not just autocomplete.
+## Why UDIR Matters
+Standard RAG retrieves based on query similarity. UDIR retrieves based on what the LLM *doesn't know yet* — making retrieval targeted and iterative. This is meaningfully different from retrieve-then-read patterns.

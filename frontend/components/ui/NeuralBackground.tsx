@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useEffect, useRef } from 'react';
 
 interface Node {
@@ -7,7 +7,7 @@ interface Node {
   vx: number;
   vy: number;
   radius: number;
-  color: 'violet' | 'cyan';
+  color: 'emerald' | 'amber';
 }
 
 export default function NeuralBackground() {
@@ -38,7 +38,7 @@ export default function NeuralBackground() {
           vx: (Math.random() - 0.5) * 0.35,
           vy: (Math.random() - 0.5) * 0.35,
           radius: Math.random() * 1.5 + 0.5,
-          color: Math.random() > 0.45 ? 'violet' : 'cyan',
+          color: Math.random() > 0.38 ? 'emerald' : 'amber',
         });
       }
     };
@@ -60,7 +60,7 @@ export default function NeuralBackground() {
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < CONNECTION_DISTANCE) {
             const opacity = (1 - dist / CONNECTION_DISTANCE) * 0.12;
-            const r = nodes[i].color === 'violet' ? '124,58,237' : '6,182,212';
+            const r = nodes[i].color === 'emerald' ? '52,211,153' : '245,158,11';
             ctx.beginPath();
             ctx.moveTo(nodes[i].x, nodes[i].y);
             ctx.lineTo(nodes[j].x, nodes[j].y);
@@ -74,9 +74,9 @@ export default function NeuralBackground() {
       for (const node of nodes) {
         ctx.beginPath();
         ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
-        ctx.fillStyle = node.color === 'violet'
-          ? 'rgba(124,58,237,0.65)'
-          : 'rgba(6,182,212,0.55)';
+        ctx.fillStyle = node.color === 'emerald'
+          ? 'rgba(20,99,255,0.58)'
+          : 'rgba(255,107,53,0.45)';
         ctx.fill();
       }
 
@@ -104,3 +104,4 @@ export default function NeuralBackground() {
     />
   );
 }
+

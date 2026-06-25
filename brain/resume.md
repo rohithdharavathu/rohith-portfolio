@@ -1,63 +1,73 @@
 # Rohith Dharavathu — Resume
 
 ## Contact
-- Email: rohith.dharavathu.112@gmail.com
-- GitHub: github.com/rohithdharavathu
+- Email: rohithdharavathu@gmail.com
+- Phone: +91-97058 16112
 - LinkedIn: linkedin.com/in/rohithdharavathu
+- GitHub: github.com/rohithdharavathu
+- Location: Bengaluru, India
+- Patent: IN 202541062271
+
+## Target Role
+AI Engineer / LLM Systems Engineer focused on production LLM applications, agentic workflows, RAG systems, Databricks automation, and observable AI platforms.
 
 ## Education
-**B.Tech, Computer Science (AI Specialization)**
+**B.Tech, Computer Science Engineering (AI Specialisation)**
 Amrita Vishwa Vidyapeetham
-Graduated: 2022
+2020 – 2024
 
 ## Work Experience
 
 ### HDFC Bank — Data Scientist
-*January 2026 – Present | Mumbai, India*
-WhatsApp Banking & Digital Journeys team.
+*January 2026 – Present | Bengaluru, India*
+Digital Journeys & WhatsApp Banking team.
 
-- Built ML segmentation models across 40+ customer segments for behavioral targeting, reaching 10M+ monthly active WhatsApp Banking users
-- Designed and deployed end-to-end automation pipeline for segment selection, table preparation, and API request population — eliminating manual intervention and saving ~3 hours of daily operational effort
-- Developed fraud detection and risk scoring models using anomaly detection techniques; reduced false positive rate by 18%
-- Applied NLP and customer behavior analysis to drive personalization; improved campaign CTR by 22% via A/B testing and data-driven optimization
-- Built interactive Power BI dashboards tracking campaign KPIs, segmentation results, and operational metrics for senior stakeholders
+- Built XGBoost/LightGBM propensity scoring models over 10M+ monthly active users across 44 behavioral segments, powering WhatsApp nudge campaigns with a 3–4% customer interaction rate lift
+- Engineered end-to-end campaign automation pipeline (Axiom API + SQL + Databricks), eliminating 2 hrs of daily manual processing — saving 500+ engineering hours/year
+- Built an AI-powered NLP-to-SQL-to-Databricks automation POC with human SQL review, safe Spark SQL validation, Databricks sample execution, notebook generation, scheduled job creation, and audit logs
+- Integrated LLM-assisted content generation (Claude API) for personalised nudge copy; deployed Power BI dashboards tracking 20+ KPIs for product heads and analytics leadership
 
-**Stack**: Python · SQL · Scikit-learn · NLP · AWS · Power BI · REST APIs · A/B Testing · Feature Engineering · Statistical Modeling
+**Stack**: Python · SQL · XGBoost · LightGBM · Databricks · Claude API · Power BI · Axiom API
 
-### Trianz — Software Product Engineer
-*September 2024 – January 2026 | Bengaluru, India*
-AI/Cloud Infrastructure, DevOps.
+### Trianz — Software Product Engineer (AI/ML)
+*September 2024 – December 2025 | Bengaluru, India*
 
-- Worked on infrastructure automation and DevOps tooling across AWS and Azure cloud environments
-- Built CI/CD pipelines using GitLab CI/CD and containerized deployments with Docker and ECS Fargate
-- Managed cloud infrastructure with Terraform across AWS and Azure
-- Integrated ML/AI capabilities into internal product platforms, bridging data science and engineering
-- Built an Agentic AI adaptive learning system (won internal Agentic AI hackathon, September 2025)
+- Architected Adaptive LMS: production multi-agent AI system with LangChain orchestration on AWS ECS + Azure DevOps CI/CD — closed-loop agentic pipeline (Planner → Retriever → Assessor)
+- Built agentic RAG pipeline retrieving learner proficiency from database, updating knowledge graph dynamically — personalised content routing reduced course completion cycles by 35%
+- Recognised as top internal AI innovation across engineering org; first end-to-end production agentic LLM system shipped at Trianz
 
-**Stack**: Python, AWS, Azure, Docker, ECS Fargate, GitLab CI/CD, Terraform, LangChain
+**Stack**: Python · LangChain · AWS ECS · Azure DevOps · Docker · FastAPI · LangGraph
 
-## Personal Projects
+## Projects
 
-**CodeSage AI** — GitHub-native codebase intelligence using AST parsing and logical tree retrieval (no vector DB). Multi-agent architecture with tree-sitter, FastAPI, Claude API.
+**JournalRadar** — AI-Powered Academic Journal Discovery Platform · [frontend-omega-green-75.vercel.app](https://frontend-omega-green-75.vercel.app) · Live
+Production semantic search over 30,000+ Scopus-indexed journals. Natural language queries mapped to ranked matches via OpenAI text-embedding-3-small + pgvector cosine similarity — $0.10 total embedding cost at scale. Scope Fit Checker (Claude API): pastes abstract against journal aims, returns Strong/Moderate/Weak fit with editorial guidance; results cached in Supabase. Full-stack: Next.js 14 + shadcn/ui (Vercel) → FastAPI (Railway) → Supabase PostgreSQL; multi-source data pipeline: Scimago, DOAJ, OpenAlex, APC files from Elsevier/Springer/MDPI/IEEE/Wiley.
 
-**NL-to-SQL Engine** — Production NL-to-SQL pipeline with chain-of-thought planning, LLM-based validator with retry logic, keyword-based schema retriever. Built with Python, DuckDB, Claude API.
+**CodeSage AI** — GitHub-Native Codebase Intelligence System · [github.com/rohithdharavathu/Codesage-test](https://github.com/rohithdharavathu/Codesage-test) · Live
+Designed UDIR (Uncertainty-Driven Iterative Retrieval): novel agentic RAG where LLM self-tags uncertain spans via XML → triggers targeted BM25 retrieval for knowledge gaps only → iterates to convergence; no fine-tuning or logprob access required; differentiates from FLARE, Self-RAG, IRCoT. tree-sitter AST → pgvector semantic index → NetworkX knowledge graph; LangGraph multi-agent (Planner, Retriever, Analyzer, PR Review) with FastAPI + SSE streaming.
 
-**Agentic Learning System** — Adaptive AI learning platform with multi-agent coordination (assessment, planning, curation, progress agents). Won internal hackathon.
+**NLP to SQL to Databricks Job Automation Platform** - AI-Powered Analytics Automation - [frontend-omega-green-75.vercel.app](https://frontend-omega-green-75.vercel.app) - Live
+Built and deployed an AI-powered NLP-to-SQL Databricks automation platform using LangGraph, FastAPI, React/Vite, Supabase, Databricks MCP, sqlglot, and Claude. Converts business questions into human-reviewed Spark SQL, runs Databricks samples, creates notebooks and scheduled jobs, and tracks auditability, latency, cost, traces, and eval paths. Designed a hybrid composition engine that combines verified enterprise SQL blocks with LLM-generated business logic to reduce hallucinated joins, filters, and write targets.
 
-**JournalRadar** — 30,000+ Scopus journal search engine with AI abstract matching (pgvector/OpenAI), scope fit analysis (Claude Haiku), FastAPI on Railway, Next.js on Vercel. Live in production.
+**PaperForge** — AI arXiv paper intelligence pipeline: ingest/decompose/implement/graph/teardown/ship. Generates verified PyTorch, concept knowledge graph, deployment risk register. LangGraph + Modal + Claude.
 
-**PaperForge** — 6-stage arXiv paper intelligence pipeline (ingest/decompose/implement/graph/teardown/ship). Generates verified PyTorch, concept knowledge graph, deployment risk register. LangGraph + Modal + Claude.
+## Publications & Patent
 
-**This Portfolio** — AI-native portfolio with two-call logical tree RAG agent, built entirely with Claude Code.
-
-## Publications
-1. IEEE CONECCT 2023 — Deep Learning-Based Approaches for Text Classification in NLP
-2. Springer ICICA 2023 — Intelligent Adaptive Learning Systems Using Reinforcement Learning and Knowledge Graphs
-3. IEEE CIA 2024 — Conversational AI for Financial Services: Intent Recognition and Slot Filling
+1. **Detection of Mental Illness from Social Media Text** — IEEE ICCCNT 2024, IIT Mandi [IEEE Xplore]
+2. **Comparative Study of ML Algorithms for Telugu News Classification** — Springer ICACECS 2023 [Scopus]
+3. **Comparative Analysis of Speech Synthesis Models** — Springer SSCI 2023 [Scopus / Web of Science]
+4. **Patent**: DevOps Automation using NLP & GenAI — Indian Application No. 202541062271, Filed Jun 2025
 
 ## Technical Skills
-**ML/NLP**: Python, scikit-learn, NLP pipelines, transformers, model training & evaluation
-**GenAI**: Claude API, LangChain, RAG, prompt engineering, multi-agent systems
-**Cloud**: AWS (EC2, Lambda, ECS, S3), Docker, FastAPI
-**Data**: SQL, DuckDB, Power BI, data pipelines
-**Tools**: Git, GitHub API, tree-sitter, ChromaDB
+
+**AI / LLM Systems**: RAG, Agentic AI, Multi-Agent Orchestration, LLM Fine-tuning (LoRA, QLoRA), Semantic Search, Propensity Modeling, NLP, Prompt Engineering, Knowledge Graphs, Vector Search
+
+**Frameworks**: LangChain, LangGraph, FastAPI, Next.js 14, Hugging Face (PEFT, Transformers), Scikit-learn, XGBoost, LightGBM, NetworkX
+
+**LLMs & APIs**: Claude (Anthropic API), GPT-4o, OpenAI Embeddings (text-embedding-3-small), Llama 3, Gemini
+
+**Vector / Databases**: pgvector, Supabase, ChromaDB, FAISS, PostgreSQL, Databricks, DuckDB
+
+**Cloud & DevOps**: AWS (ECS, EC2, S3), Vercel, Railway, Azure DevOps, Docker, Git
+
+**Languages & Tools**: Python, SQL, Power BI, LangSmith, tree-sitter, D3.js

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { createContext, useContext, useState, useCallback, ReactNode } from 'react';
 
 interface AgentContextType {
@@ -42,3 +42,4 @@ export function AgentProvider({ children }: { children: ReactNode }) {
 }
 
 export const useAgent = () => useContext(AgentContext);
+

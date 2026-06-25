@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { motion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 
@@ -61,3 +61,4 @@ export default function NotFound() {
     </div>
   );
 }
+

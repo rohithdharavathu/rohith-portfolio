@@ -1,22 +1,28 @@
-# Research Publications
+# Research Publications & Patent
 
 ## Publication 1
-**Title**: Deep Learning-Based Approaches for Text Classification in NLP: A Comparative Study
-**Venue**: IEEE International Conference on Electronics, Computing and Communication Technologies (CONECCT)
-**Year**: 2023
+**Title**: Detection of Mental Illness from Social Media Text
+**Venue**: IEEE ICCCNT 2024, IIT Mandi
 **Publisher**: IEEE
-**Description**: A systematic comparative study of deep learning architectures for NLP text classification tasks. Evaluated LSTM, BiLSTM, CNN-LSTM, and transformer-based approaches across multiple benchmark datasets. Contributed insights on architecture selection based on dataset size and domain characteristics.
+**Index**: IEEE Xplore
+**Year**: 2024
 
 ## Publication 2
-**Title**: Intelligent Adaptive Learning Systems Using Reinforcement Learning and Knowledge Graphs
-**Venue**: Springer International Conference on Intelligent Computing and Applications (ICICA)
-**Year**: 2023
+**Title**: Comparative Study of ML Algorithms for Telugu News Classification
+**Venue**: Springer ICACECS 2023
 **Publisher**: Springer
-**Description**: Proposed an adaptive learning system architecture that combines reinforcement learning for personalized content sequencing with knowledge graphs for tracking learner progress and skill dependencies. This research directly informed the design of the Agentic Learning System personal project.
+**Index**: Scopus
+**Year**: 2023
 
 ## Publication 3
-**Title**: Conversational AI for Financial Services: Intent Recognition and Slot Filling with Transformer Models
-**Venue**: IEEE Conference on Computational Intelligence and Applications
-**Year**: 2024
-**Publisher**: IEEE
-**Description**: Developed and evaluated a conversational AI framework for financial services applications. Focused on robust intent recognition and slot filling for banking domain queries. Proposed a hybrid approach combining fine-tuned transformers with rule-based fallbacks for production reliability. Related to research interests in conversational AI for financial services.
+**Title**: Comparative Analysis of Speech Synthesis Models
+**Venue**: Springer SSCI 2023
+**Publisher**: Springer
+**Index**: Scopus / Web of Science
+**Year**: 2023
+
+## Patent
+**Title**: DevOps Automation using NLP & GenAI
+**Application No.**: IN 202541062271
+**Filed**: June 2025
+**Country**: India

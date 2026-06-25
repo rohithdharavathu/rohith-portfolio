@@ -1,32 +1,35 @@
 # Rohith's Technical Skills
 
-## ML / NLP
-- **Python** — primary language, 95% proficiency across all ML/data/backend work
-- **scikit-learn** — classical ML, feature engineering, model evaluation
-- **NLP Pipelines** — tokenization, embeddings, sequence models, text classification, NER
-- **Model Training & Evaluation** — hyperparameter tuning, cross-validation, production model monitoring
-- **Transformers / HuggingFace** — fine-tuning, inference, BERT/RoBERTa variants
+## LLM Application Engineering
+- **Agentic RAG** - routing, retrieval planning, hybrid retrieval, and context assembly
+- **Human-in-the-loop AI** - SQL review gates, result review gates, approval checkpoints, regeneration loops
+- **Prompt Systems** - structured outputs, planner prompts, SQL generation prompts, feedback classification
+- **LLM Safety** - deterministic validators, prompt-injection checks, destructive SQL blocking, risky-pattern warnings
+- **Observability** - LangSmith traces, token/cost tracking, latency by agent, eval storage paths
 
-## Generative AI
-- **Claude API / Anthropic SDK** — primary LLM for production systems. Deep expertise in prompt engineering, streaming, tool use
-- **LangChain** — agent frameworks, chain composition, tool integrations
-- **RAG Architectures** — retrieval-augmented generation, both vector-based and logical tree approaches
-- **Prompt Engineering** — system prompts, few-shot examples, chain-of-thought, structured outputs
-- **Multi-Agent Systems** — persistent workflows, specialized agent roles, orchestration patterns
+## Agent Orchestration
+- **LangGraph** - state machines, checkpoints, retries, graph nodes, workflow transitions
+- **LangChain** - tool use, chain composition, agent workflows
+- **Multi-agent systems** - query rewriters, planners, SQL generators, feedback classifiers, retrievers, assessors
+- **Streaming UX** - FastAPI SSE streaming and frontend chat UX
+- **Guardrails** - rate limiting, input sanitization, execution boundaries
 
-## Cloud & Infrastructure
-- **AWS** — EC2, Lambda, ECS, S3. Deployment and infrastructure management
-- **Docker** — containerization for ML services and APIs
-- **FastAPI** — primary API framework for Python backends
-- **CI/CD** — GitHub Actions, automated testing and deployment pipelines
+## Data and ML Systems
+- **Python** - primary language for AI systems, APIs, ML pipelines, and automation
+- **FastAPI** - production-style API services and async endpoints
+- **Spark SQL / Databricks SQL** - analytics execution and job automation
+- **SQLGlot** - SQL parsing and safety validation
+- **XGBoost / LightGBM** - propensity models and classification workflows
+- **Embeddings** - OpenAI embeddings, pgvector, Chroma, FAISS
+- **Knowledge bases** - Supabase-backed KBs, verified SQL blocks, table metadata, glossary entries
 
-## Data Engineering
-- **SQL** — complex queries, window functions, performance optimization
-- **DuckDB** — in-process analytics database, used in NL-to-SQL engine
-- **Data Pipelines** — ETL, feature stores, batch and streaming data processing
+## Platforms and Deployment
+- **Databricks MCP** - sample execution, schema fetches, notebook import, job creation
+- **Supabase** - KB persistence, pgvector, metadata storage
+- **Railway** - FastAPI backend deployment
+- **Vercel** - frontend deployment
+- **AWS ECS / Azure DevOps / Docker** - production infrastructure and CI/CD experience
+- **Power BI** - KPI dashboards and business-facing analytics
 
-## Specialized Tools
-- **tree-sitter** — AST parsing for CodeSage AI's code knowledge graph
-- **ChromaDB / Vector Databases** — embedding storage and similarity search
-- **GitHub API** — programmatic repo access, used extensively in CodeSage and portfolio backend
-- **NetworkX** — graph data structures for code knowledge graph
+## Role Fit
+Rohith is strongest for AI engineering roles that combine LLM workflows, backend systems, retrieval, data platforms, and production reliability.

@@ -1,19 +1,19 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Rohith Dharavathu — AI/ML Engineer & GenAI Architect",
-  description: "AI/ML Engineer specializing in GenAI systems, LLM orchestration, and agentic architectures. This portfolio features a live AI agent built with logical tree routing, persona engineering, and zero vector DB — architected by Rohith, implemented with Claude Code.",
+  title: "Rohith Dharavathu - AI Engineer",
+  description: "AI Engineer building production LLM applications, agentic workflows, RAG systems, Databricks automation, and observable AI platforms.",
   openGraph: {
-    title: "Rohith Dharavathu — AI/ML Engineer & GenAI Architect",
-    description: "AI/ML Engineer specializing in GenAI systems, LLM orchestration, and agentic architectures. This portfolio features a live AI agent built with logical tree routing, persona engineering, and zero vector DB — architected by Rohith, implemented with Claude Code.",
+    title: "Rohith Dharavathu - AI Engineer",
+    description: "AI Engineer building production LLM applications, agentic workflows, RAG systems, Databricks automation, and observable AI platforms.",
     type: "website",
     url: "https://rohithdharavathu.dev",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rohith Dharavathu — AI/ML Engineer & GenAI Architect",
-    description: "AI/ML Engineer specializing in GenAI systems, LLM orchestration, and agentic architectures. This portfolio features a live AI agent built with logical tree routing, persona engineering, and zero vector DB — architected by Rohith, implemented with Claude Code.",
+    title: "Rohith Dharavathu - AI Engineer",
+    description: "AI Engineer building production LLM applications, agentic workflows, RAG systems, Databricks automation, and observable AI platforms.",
   },
   robots: "index, follow",
 };
@@ -29,9 +29,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-full" style={{ background: '#080810' }}>
+      <body className="min-h-full">
         {children}
       </body>
     </html>
   );
 }
+
+

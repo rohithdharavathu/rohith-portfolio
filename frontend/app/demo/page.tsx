@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import React from 'react'
 import Image from 'next/image'
@@ -7,7 +7,7 @@ import { SplineScene } from '@/components/ui/splite'
 import { Card } from '@/components/ui/card'
 import { Spotlight } from '@/components/ui/spotlight'
 
-/** ContainerScroll demo — matches HeroScrollDemo from the spec */
+/** ContainerScroll demo - matches HeroScrollDemo from the spec */
 function HeroScrollDemo() {
   return (
     <div className="flex flex-col overflow-hidden">
@@ -36,7 +36,7 @@ function HeroScrollDemo() {
   )
 }
 
-/** SplineScene demo — matches SplineSceneBasic from the spec */
+/** SplineScene demo - matches SplineSceneBasic from the spec */
 function SplineSceneBasic() {
   return (
     <Card className="w-full h-[500px] bg-black/[0.96] relative overflow-hidden">
@@ -72,19 +72,20 @@ function SplineSceneBasic() {
 export default function DemoPage() {
   return (
     <main className="min-h-screen bg-[#0a0a0f] text-white">
-      {/* ── Section 1: ContainerScroll ── */}
+      {/* -- Section 1: ContainerScroll -- */}
       <section className="py-10">
         <HeroScrollDemo />
       </section>
 
-      {/* ── Section 2: SplineScene + Spotlight ── */}
+      {/* -- Section 2: SplineScene + Spotlight -- */}
       <section className="px-4 md:px-10 pb-20">
         <SplineSceneBasic />
       </section>
 
       <div className="text-center py-8 text-gray-600 text-xs font-mono border-t border-white/5">
-        /demo — ContainerScrollAnimation + SplineScene
+        /demo - ContainerScrollAnimation + SplineScene
       </div>
     </main>
   )
 }
+

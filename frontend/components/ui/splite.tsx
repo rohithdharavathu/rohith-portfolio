@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import { Suspense, lazy } from 'react'
 const Spline = lazy(() => import('@splinetool/react-spline'))
@@ -24,3 +24,4 @@ export function SplineScene({ scene, className }: SplineSceneProps) {
     </Suspense>
   )
 }
+

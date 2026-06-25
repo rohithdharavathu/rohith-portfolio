@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { motion } from 'framer-motion';
 
 interface Skill {
@@ -45,7 +45,7 @@ export default function SkillCluster({ category, icon, skills, color, index, isI
                 style={{
                   fontFamily: "'Inter', sans-serif",
                   fontSize: '0.82rem',
-                  color: '#c0c0d0',
+                  color: '#536173',
                   fontWeight: 500,
                 }}
               >
@@ -86,3 +86,4 @@ export default function SkillCluster({ category, icon, skills, color, index, isI
     </motion.div>
   );
 }
+

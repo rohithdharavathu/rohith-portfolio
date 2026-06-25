@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { motion } from 'framer-motion';
 import { useAgent } from '@/components/agent/AgentContext';
 
@@ -41,8 +41,8 @@ export default function TimelineEntry({
           width: '16px',
           height: '16px',
           borderRadius: '50%',
-          background: 'linear-gradient(135deg, #7c3aed, #06b6d4)',
-          boxShadow: '0 0 16px rgba(124,58,237,0.6)',
+          background: 'linear-gradient(135deg, #1463ff, #00b894)',
+          boxShadow: '0 0 16px rgba(20,99,255,0.6)',
           top: '1.75rem',
           [side === 'left' ? 'right' : 'left']: '-2.75rem',
           transform: 'translate(50%, 0)',
@@ -61,13 +61,13 @@ export default function TimelineEntry({
                 fontFamily: "'Bricolage Grotesque', sans-serif",
                 fontSize: '1.25rem',
                 fontWeight: 700,
-                color: '#f8f8ff',
+                color: '#07111f',
                 marginBottom: '0.3rem',
               }}
             >
               {company}
             </h3>
-            <p style={{ color: '#06b6d4', fontSize: '0.88rem', fontWeight: 500, fontFamily: "'Inter', sans-serif" }}>
+            <p style={{ color: '#00b894', fontSize: '0.88rem', fontWeight: 500, fontFamily: "'Inter', sans-serif" }}>
               {role}
             </p>
           </div>
@@ -75,10 +75,10 @@ export default function TimelineEntry({
             <span
               className="flex items-center gap-1.5 px-2.5 py-1 rounded-full flex-shrink-0"
               style={{
-                background: 'rgba(34,197,94,0.09)',
-                border: '1px solid rgba(34,197,94,0.28)',
+                background: 'rgba(0,184,148,0.09)',
+                border: '1px solid rgba(0,184,148,0.28)',
                 fontSize: '0.68rem',
-                color: '#22c55e',
+                color: '#00b894',
                 fontFamily: "'DM Mono', monospace",
               }}
             >
@@ -92,11 +92,11 @@ export default function TimelineEntry({
           style={{
             fontFamily: "'DM Mono', monospace",
             fontSize: '0.72rem',
-            color: '#44445a',
+            color: '#536173',
             marginBottom: '16px',
           }}
         >
-          {period} · {location}
+          {period} - {location}
         </p>
 
         <ul className="flex flex-col gap-3 mb-5">
@@ -106,12 +106,12 @@ export default function TimelineEntry({
               className="flex gap-2.5"
               style={{
                 fontSize: '0.875rem',
-                color: '#8888aa',
+                color: '#536173',
                 fontFamily: "'Inter', sans-serif",
                 lineHeight: 1.65,
               }}
             >
-              <span style={{ color: '#7c3aed', flexShrink: 0, marginTop: '0.25rem' }}>▸</span>
+              <span style={{ color: '#1463ff', flexShrink: 0, marginTop: '0.25rem' }}>{'>'}</span>
               {b}
             </li>
           ))}
@@ -122,9 +122,12 @@ export default function TimelineEntry({
         </div>
 
         <button onClick={() => openAgent(aiQuestion)} className="chip">
-          Ask AI about my work here →
+          Ask AI about my work here
         </button>
       </div>
     </motion.div>
   );
 }
+
+
+

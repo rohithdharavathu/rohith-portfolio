@@ -26,77 +26,58 @@ INLINE_KNOWLEDGE: dict[str, str] = {
     "about": """
 ## About Rohith Dharavathu
 
-Rohith is a Data Scientist at HDFC Bank (WhatsApp Banking & Digital Journeys team). B.Tech in Computer Science
-with AI specialization from Amrita Vishwa Vidyapeetham. Three peer-reviewed publications (IEEE, Springer).
+Rohith is an AI Engineer focused on production LLM applications, agentic workflows,
+RAG systems, and data automation platforms. He currently works as a Data Scientist at
+HDFC Bank in Digital Journeys and WhatsApp Banking.
 
-He has built JournalRadar (30,000+ Scopus journal search engine with AI abstract matching and scope fit),
-PaperForge (AI pipeline for arXiv papers — ingest/decompose/implement/verify/ship, 12 hours → 12 minutes),
-and CodeSage AI (GitHub-native codebase intelligence with live code knowledge graph).
-
-Technical focus: multi-agent architectures, logical retrieval, production ML/AI pipelines.
-Bias for doing over planning. Builds systems that serve real users at scale.
+His strongest fit is AI engineering work that requires more than model usage:
+orchestration, retrieval design, SQL/data safety, human-in-the-loop review,
+observability, deployment, and reliability.
 
 Background:
-- Current Role: Data Scientist, HDFC Bank — WhatsApp Banking & Digital Journeys
-- Previous Role: Product Software Engineer, Trianz — Infrastructure, DevOps & AI
+- Target Role: AI Engineer / LLM Systems Engineer / Agentic AI Engineer
+- Current Role: Data Scientist, HDFC Bank - Digital Journeys & WhatsApp Banking
+- Previous Role: Software Product Engineer, Trianz - AI/ML systems
 - Education: B.Tech CS (AI specialization), Amrita Vishwa Vidyapeetham
 - Publications: 3 peer-reviewed papers (IEEE, Springer)
-- Projects: JournalRadar, PaperForge, CodeSage AI, NL-to-SQL Engine, Agentic Learning System, this portfolio
+- Projects: NLP to SQL to Databricks, CodeSage AI, JournalRadar, PaperForge, Agentic Learning System
 """,
-
     "resume": """
-## Rohith Dharavathu — Resume
+## Rohith Dharavathu - Resume
 
 Contact: rohith.dharavathu.112@gmail.com | linkedin.com/in/rohith-dharavathu | github.com/rohithdharavathu | +91 9705816112
 
-Education: B.Tech Computer Science (AI Specialization), Amrita Vishwa Vidyapeetham, 2022
+Target Role: AI Engineer / LLM Systems Engineer focused on production LLM applications,
+agentic workflows, RAG systems, Databricks automation, and observable AI platforms.
 
-### HDFC Bank — Data Scientist (Jan 2026 – Present)
-WhatsApp Banking & Digital Journeys team.
-- ML segmentation models across 40+ customer segments, 10M+ monthly active users
-- End-to-end automation pipeline for segment selection and API request population (saves ~3h/day)
-- Fraud detection and risk scoring — reduced false positive rate by 18%
-- Campaign CTR improved 22% via NLP personalization and A/B testing
-- Power BI dashboards for campaign KPIs and segmentation metrics
-Stack: Python, SQL, scikit-learn, NLP, AWS, Power BI, REST APIs
+### HDFC Bank - Data Scientist
+- ML propensity models over 10M+ monthly active users and 40+ customer segments.
+- NLP-to-SQL-to-Databricks automation platform with LangGraph, FastAPI, Spark SQL,
+  Databricks MCP, Supabase KB, SQL safety, human review, notebook/job creation,
+  and observability.
+- Campaign automation and LLM-assisted content workflows.
 
-### Trianz — Software Product Engineer (Sep 2024 – Jan 2026)
-AI/Cloud Infrastructure, DevOps.
-- AWS + Azure infrastructure automation, CI/CD pipelines
-- Docker/ECS Fargate containerized deployments
-- Hackathon winner (Agentic AI adaptive learning system, Sept 2025)
-Stack: Python, AWS, Azure, Docker, ECS Fargate, GitLab CI/CD, Terraform
+### Trianz - Software Product Engineer (AI/ML)
+- Built multi-agent adaptive learning system using LangChain/LangGraph patterns.
+- Shipped production-style agentic workflow with planner, retriever, and assessor roles.
 
-### Personal Projects
-- JournalRadar: 30,000+ Scopus journal search, AI abstract matching (pgvector/OpenAI), scope fit (Claude Haiku), FastAPI/Railway/Vercel. Live in production.
-- PaperForge: 6-stage arXiv paper pipeline (ingest/decompose/implement/graph/teardown/ship). Verified PyTorch, LangGraph multi-agent, Modal sandboxes. 12h→12min.
-- CodeSage AI: GitHub codebase intelligence, AST parsing, logical tree retrieval, no vector DB
-- NL-to-SQL Engine: chain-of-thought planner, LLM validator, DuckDB, Claude API
-- Agentic Learning System: adaptive learning platform, hackathon winner
-- This Portfolio: AI-native with two-call logical tree RAG agent
-
-Publications:
-1. IEEE CONECCT 2023 — Deep Learning-Based Approaches for Text Classification in NLP
-2. Springer ICICA 2023 — Intelligent Adaptive Learning Systems Using Reinforcement Learning and Knowledge Graphs
-3. IEEE CIA 2024 — Conversational AI for Financial Services: Intent Recognition and Slot Filling
-
-Skills: Python, ML/NLP, Claude API, LangChain, RAG, multi-agent, AWS, FastAPI, SQL, Docker, Next.js
+Projects: NLP to SQL to Databricks, CodeSage AI, JournalRadar, PaperForge, Agentic Learning System.
 """,
-
     "skills": """
 ## Technical Skills
 
-ML/AI: Python, scikit-learn, NLP pipelines, transformers, model training, feature engineering
-GenAI: Claude API, Anthropic SDK, LangGraph, LangChain, RAG, prompt engineering, multi-agent systems
-Embeddings: OpenAI text-embedding-3-small, pgvector, semantic search
-Backend: FastAPI, Python 3.11, uvicorn, REST APIs, rate limiting
-Cloud: AWS (EC2, Lambda, ECS Fargate, S3, DynamoDB), Azure, Docker, Kubernetes, Terraform
-Database: PostgreSQL, Supabase, DuckDB, SQL, Power BI, pgvector, Neo4j
-Frontend: Next.js, React, TypeScript, Tailwind CSS
-Data: pandas, Scrapy, data pipelines, ETL
-Tools: Git, GitHub API, tree-sitter, Modal, CI/CD (GitLab, GitHub Actions)
-""",
+LLM Application Engineering: Agentic RAG, hybrid retrieval, prompt systems, structured outputs,
+human-in-the-loop workflows, SQL safety, LLM guardrails, RAGAS-style eval paths, LangSmith tracing.
 
+Agent Orchestration: LangGraph, LangChain, planner agents, feedback routing, state machines,
+SSE streaming, retry loops, workflow design.
+
+Data and ML Systems: Python, FastAPI, Spark SQL, Databricks, SQLGlot, XGBoost, LightGBM,
+OpenAI embeddings, pgvector, Supabase, Chroma, FAISS.
+
+Production Platform: Railway, Vercel, Docker, AWS ECS, Azure DevOps, GitHub API,
+SQLite audit logs, cost tracking, latency dashboards, Power BI.
+""",
     "projects/codesage": """
 ## CodeSage AI
 
@@ -134,29 +115,36 @@ of the same logical-tree RAG pattern used in this portfolio's AI agent.
 """,
 
     "projects/nl-to-sql": """
-## NL-to-SQL Engine
+## NLP to SQL to Databricks Job Automation Platform
 
-A natural-language to SQL engine that translates plain English questions into accurate SQL
-queries against arbitrary schemas, with built-in validation and retry logic.
+AI-powered analytics automation platform that converts plain-English business questions into
+safe, human-reviewed Spark SQL and scheduled Databricks jobs.
+
+### Workflow
+1. User enters a business question.
+2. Query rewrite agent extracts structured intent.
+3. Supabase-backed KB retrieves tables, glossary terms, examples, and verified SQL blocks.
+4. Planner creates a plan or composition plan.
+5. SQL generator/composer creates Spark SQL.
+6. AST and sqlglot validators block destructive SQL and warn on risky patterns.
+7. User reviews SQL, assumptions, planner summary, and matched blocks.
+8. System runs a Databricks sample through MCP.
+9. User reviews results, then provides job name, schedule, output table, and notebook path.
+10. System creates/updates a Databricks notebook and scheduled job with audit logs.
 
 ### Architecture
-1. **Schema retriever** — extracts table/column metadata from the target database.
-2. **Chain-of-thought planner** — sends the schema + question to Claude with a CoT prompt
-   that reasons step-by-step before emitting SQL.
-3. **LLM validator** — a second Claude call reviews the generated SQL for correctness
-   against the schema before it is executed.
-4. **Retry loop** — if validation fails, the error is fed back to the planner for up to
-   3 self-correction attempts.
+- Frontend: React 18, Vite, CodeMirror SQL editor, Recharts, Dusk glass UI.
+- Backend: Python 3.11, FastAPI, LangGraph, Anthropic SDK, OpenAI embeddings.
+- Data layer: Databricks MCP gateway, Spark SQL, Supabase KB, SQLite audit/session storage,
+  Chroma fallback.
+- Observability: LLM usage, token/cost estimates, latency by agent, LangSmith traces,
+  RAGAS-style eval storage.
 
-### Tech stack
-Python, DuckDB, Anthropic Claude API, FastAPI.
-
-### Key design decisions
-- DuckDB for fast in-process analytical queries without a server.
-- Two-call LLM pattern (generate → validate) reduces hallucinated column names to near zero.
-- Retry loop with error feedback mimics human "write → review → fix" workflow.
+### Key design decision
+Hybrid composition: verified enterprise SQL plumbing lives in the KB while the LLM generates
+only flexible business logic. This prevents hallucinated join keys, current-record filters,
+source-system rules, and sanctioned write targets.
 """,
-
     "projects/agentic-learning": """
 ## Agentic AI Adaptive Learning System
 
@@ -176,26 +164,21 @@ LangChain, OpenAI APIs, FastAPI, AWS Lambda, AWS DynamoDB, API Gateway, Python.
 """,
 
     "projects/portfolio": """
-## This Portfolio Website
+## Portfolio AI Assistant
 
-Rohith's AI-native portfolio — built with Claude Code (vibe coding), deployed on
-Vercel (frontend) + Railway (backend).
+Lightweight AI representative embedded in Rohith's portfolio. It answers professional questions
+about his AI engineering work using routed markdown knowledge files.
 
 ### Architecture
-- **Frontend**: Next.js 16, React 19, TypeScript, Tailwind CSS, Framer Motion.
-- **Backend**: FastAPI (Python), hosted on Railway.
-- **AI agent**: Two-call pipeline — intent router (Claude) → knowledge fetch (GitHub) →
-  persona synthesiser (Claude streaming SSE).
-- **Knowledge base**: Markdown files in a private GitHub repo fetched at query time
-  (logical tree RAG — no vector DB, same principle as CodeSage).
-- **Auth / rate limiting**: IP-based rate limiting + prompt-injection guardrails in FastAPI.
+- Next.js frontend with interactive chat panel.
+- FastAPI backend with Server-Sent Events streaming.
+- Claude-based routing and answer generation.
+- Markdown knowledge files as the source of truth.
+- Guardrails for rate limiting and prompt-injection attempts.
 
-### Notable details
-- The entire codebase was built using Claude Code's agentic mode.
-- The AI agent speaks in Rohith's voice, grounded only in his real knowledge files.
-- CORS handled by a custom DynamicCORSMiddleware that allows any *.vercel.app subdomain.
+### Purpose
+Recruiter-facing technical Q&A over Rohith's projects, skills, and experience.
 """,
-
     "projects/journal-radar": """
 ## JournalRadar
 

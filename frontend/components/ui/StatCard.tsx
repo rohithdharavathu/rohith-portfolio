@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { motion } from 'framer-motion';
 
 interface StatCardProps {
@@ -34,7 +34,7 @@ export default function StatCard({ value, label, icon }: StatCardProps) {
           style={{
             fontFamily: "'DM Mono', monospace",
             fontSize: '0.72rem',
-            color: '#8888aa',
+            color: '#536173',
             fontWeight: 400,
           }}
         >
@@ -44,3 +44,4 @@ export default function StatCard({ value, label, icon }: StatCardProps) {
     </motion.div>
   );
 }
+

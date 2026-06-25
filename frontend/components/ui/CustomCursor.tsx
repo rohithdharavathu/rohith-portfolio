@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useEffect, useRef } from 'react';
 
 export default function CustomCursor() {
@@ -53,3 +53,4 @@ export default function CustomCursor() {
     </>
   );
 }
+

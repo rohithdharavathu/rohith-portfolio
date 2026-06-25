@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
@@ -8,7 +8,7 @@ import { sendChatMessage } from '@/lib/api';
 interface Message { role: 'user' | 'assistant'; content: string; }
 
 const DEMO_Q = "What makes Rohith different from other ML engineers?";
-const DEMO_A = "Most ML engineers stop at model training. I build the full system — from data pipeline to production API, reaching 10M+ users at HDFC, to the AI agent you're talking to right now. Outside of work I build things like CodeSage AI out of pure curiosity. The difference: I care about systems that actually work in production, not just Jupyter notebooks.";
+const DEMO_A = "Most ML engineers stop at model training. I build the full system - from data pipeline to production API, reaching 10M+ users at HDFC, to the AI agent you're talking to right now. Outside of work I build things like CodeSage AI out of pure curiosity. The difference: I care about systems that actually work in production, not just Jupyter notebooks.";
 
 const SUGGESTED = [
   "What has Rohith built in GenAI?",
@@ -102,23 +102,23 @@ export default function AgentPanel() {
       height: '440px',
       display: 'flex',
       flexDirection: 'column',
-      background: '#0f0f1a',
-      border: '1px solid rgba(124,58,237,0.3)',
+      background: 'rgba(255,255,255,0.72)',
+      border: '1px solid rgba(20,99,255,0.3)',
       borderRadius: '20px',
       overflow: 'hidden',
-      boxShadow: '0 8px 48px rgba(0,0,0,0.4), 0 0 24px rgba(124,58,237,0.1)',
+      boxShadow: '0 24px 80px rgba(31,48,71,0.14), 0 0 24px rgba(20,99,255,0.08)',
     }}>
       {/* Header */}
       <div style={{
         height: '56px', flexShrink: 0,
-        background: 'linear-gradient(135deg, rgba(124,58,237,0.13), rgba(6,182,212,0.13))',
-        borderBottom: '1px solid rgba(255,255,255,0.07)',
+        background: 'linear-gradient(135deg, rgba(20,99,255,0.13), rgba(0,184,148,0.13))',
+        borderBottom: '1px solid rgba(7,17,31,0.09)',
         display: 'flex', alignItems: 'center',
         padding: '0 16px', gap: '10px',
       }}>
         <div style={{
           width: '34px', height: '34px', borderRadius: '50%',
-          background: 'linear-gradient(135deg, #7c3aed, #06b6d4)',
+          background: 'linear-gradient(135deg, #1463ff, #00b894)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           flexShrink: 0, fontSize: '0.7rem', fontWeight: 800,
           color: 'white', fontFamily: "'Bricolage Grotesque', sans-serif",
@@ -126,22 +126,22 @@ export default function AgentPanel() {
           RD
         </div>
         <div style={{ flex: 1 }}>
-          <p style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontWeight: 700, fontSize: '0.88rem', color: '#f8f8ff', lineHeight: 1.2 }}>
+          <p style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontWeight: 700, fontSize: '0.88rem', color: '#07111f', lineHeight: 1.2 }}>
             Rohith&apos;s AI
           </p>
           <div style={{ display: 'flex', alignItems: 'center', gap: '5px', marginTop: '1px' }}>
             <span className="pulse-dot" style={{ width: '5px', height: '5px' }} />
-            <span style={{ fontSize: '0.65rem', color: '#22c55e', fontFamily: "'DM Mono', monospace" }}>
-              {demoActive ? 'Typing demo...' : 'Online · Ask me anything'}
+            <span style={{ fontSize: '0.65rem', color: '#00b894', fontFamily: "'DM Mono', monospace" }}>
+              {demoActive ? 'Typing demo...' : 'Online - Ask me anything'}
             </span>
           </div>
         </div>
         {demoActive && (
           <span style={{
             fontFamily: "'DM Mono', monospace",
-            fontSize: '0.62rem', color: '#44445a',
-            background: 'rgba(255,255,255,0.04)',
-            border: '1px solid rgba(255,255,255,0.07)',
+            fontSize: '0.62rem', color: '#536173',
+            background: 'rgba(255,255,255,0.72)',
+            border: '1px solid rgba(7,17,31,0.09)',
             borderRadius: '4px',
             padding: '3px 8px',
           }}>
@@ -162,7 +162,7 @@ export default function AgentPanel() {
           <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-end' }}>
             <div style={{
               width: '26px', height: '26px', borderRadius: '50%',
-              background: 'linear-gradient(135deg, #7c3aed, #06b6d4)',
+              background: 'linear-gradient(135deg, #1463ff, #00b894)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               flexShrink: 0, fontSize: '0.58rem', fontWeight: 700,
               color: 'white', fontFamily: "'Bricolage Grotesque', sans-serif",
@@ -170,7 +170,7 @@ export default function AgentPanel() {
               AI
             </div>
             <div style={{
-              background: '#1a1a2e', border: '1px solid rgba(255,255,255,0.06)',
+              background: 'rgba(255,255,255,0.72)', border: '1px solid rgba(7,17,31,0.09)',
               borderRadius: '4px 16px 16px 16px', padding: '12px 16px',
               display: 'flex', gap: '4px', alignItems: 'center',
             }}>
@@ -179,7 +179,7 @@ export default function AgentPanel() {
                   key={j}
                   animate={{ y: [0, -4, 0] }}
                   transition={{ repeat: Infinity, duration: 0.9, delay: j * 0.18 }}
-                  style={{ width: '4px', height: '4px', borderRadius: '50%', background: '#7c3aed' }}
+                  style={{ width: '4px', height: '4px', borderRadius: '50%', background: '#1463ff' }}
                 />
               ))}
             </div>
@@ -192,13 +192,13 @@ export default function AgentPanel() {
                 key={q}
                 onClick={() => sendMessage(q)}
                 style={{
-                  background: 'rgba(124,58,237,0.07)', border: '1px solid rgba(124,58,237,0.22)',
-                  borderRadius: '8px', padding: '9px 12px', color: '#c4b5fd',
+                  background: 'rgba(20,99,255,0.07)', border: '1px solid rgba(20,99,255,0.22)',
+                  borderRadius: '8px', padding: '9px 12px', color: '#07111f',
                   fontSize: '13px', fontFamily: "'Inter', sans-serif",
                   textAlign: 'left', cursor: 'pointer', transition: 'all 0.2s',
                 }}
-                onMouseEnter={(e) => { (e.currentTarget).style.background = 'rgba(124,58,237,0.14)'; (e.currentTarget).style.borderColor = 'rgba(124,58,237,0.45)'; }}
-                onMouseLeave={(e) => { (e.currentTarget).style.background = 'rgba(124,58,237,0.07)'; (e.currentTarget).style.borderColor = 'rgba(124,58,237,0.22)'; }}
+                onMouseEnter={(e) => { (e.currentTarget).style.background = 'rgba(20,99,255,0.14)'; (e.currentTarget).style.borderColor = 'rgba(20,99,255,0.45)'; }}
+                onMouseLeave={(e) => { (e.currentTarget).style.background = 'rgba(20,99,255,0.07)'; (e.currentTarget).style.borderColor = 'rgba(20,99,255,0.22)'; }}
               >
                 {q}
               </button>
@@ -208,8 +208,8 @@ export default function AgentPanel() {
         <div ref={messagesEndRef} />
       </div>
 
-      {/* Input — never disabled, demo cancels on interaction */}
-      <div style={{ borderTop: '1px solid rgba(255,255,255,0.07)', padding: '10px 14px', flexShrink: 0 }}>
+      {/* Input - never disabled, demo cancels on interaction */}
+      <div style={{ borderTop: '1px solid rgba(7,17,31,0.09)', padding: '10px 14px', flexShrink: 0 }}>
         <form
           onSubmit={(e) => { e.preventDefault(); sendMessage(input); }}
           style={{ position: 'relative' }}
@@ -223,16 +223,16 @@ export default function AgentPanel() {
             }}
             onFocus={(e) => {
               if (demoActive) interruptDemo();
-              e.target.style.borderColor = 'rgba(124,58,237,0.5)';
+              e.target.style.borderColor = 'rgba(20,99,255,0.5)';
             }}
-            onBlur={(e) => { e.target.style.borderColor = 'rgba(255,255,255,0.09)'; }}
+            onBlur={(e) => { e.target.style.borderColor = 'rgba(7,17,31,0.11)'; }}
             placeholder="Ask me anything about Rohith..."
             disabled={loading}
             style={{
-              width: '100%', background: '#1a1a2e',
-              border: '1px solid rgba(255,255,255,0.09)',
+              width: '100%', background: 'rgba(255,255,255,0.82)',
+              border: '1px solid rgba(7,17,31,0.11)',
               borderRadius: '12px', padding: '9px 46px 9px 14px',
-              color: '#f8f8ff', fontFamily: "'Inter', sans-serif",
+              color: '#07111f', fontFamily: "'Inter', sans-serif",
               fontSize: '0.85rem', outline: 'none', transition: 'border-color 0.2s',
             }}
           />
@@ -243,17 +243,19 @@ export default function AgentPanel() {
               position: 'absolute', right: '6px', top: '50%', transform: 'translateY(-50%)',
               width: '30px', height: '30px', borderRadius: '50%',
               background: input.trim() && !loading
-                ? 'linear-gradient(135deg, #7c3aed, #06b6d4)'
-                : 'rgba(255,255,255,0.04)',
+                ? 'linear-gradient(135deg, #1463ff, #00b894)'
+                : 'rgba(7,17,31,0.06)',
               border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center',
               cursor: input.trim() && !loading ? 'pointer' : 'default',
               transition: 'all 0.2s',
             }}
           >
-            <ArrowRight size={14} color={input.trim() && !loading ? 'white' : '#44445a'} />
+            <ArrowRight size={14} color={input.trim() && !loading ? 'white' : '#536173'} />
           </button>
         </form>
       </div>
     </div>
   );
 }
+
+

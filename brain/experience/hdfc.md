@@ -1,17 +1,16 @@
 # HDFC Bank — Data Scientist
 
 ## Role
-Data Scientist — WhatsApp Banking & Digital Journeys
+Data Scientist — Digital Journeys & WhatsApp Banking
 **Duration**: January 2026 – Present
-**Location**: Mumbai, India
+**Location**: Bengaluru, India
 
 ## What I Built
 
-- Built ML segmentation models across 40+ customer segments for behavioral targeting, reaching 10M+ monthly active WhatsApp Banking users.
-- Designed and deployed end-to-end automation pipeline for segment selection, table preparation, and API request population — eliminating manual intervention and saving ~3 hours of daily operational effort.
-- Developed fraud detection and risk scoring models using anomaly detection techniques; reduced false positive rate by 18%.
-- Applied NLP and customer behavior analysis to drive personalization; improved campaign CTR by 22% via A/B testing and data-driven optimization.
-- Built interactive Power BI dashboards tracking campaign KPIs, segmentation results, and operational metrics for senior stakeholders.
+- Built XGBoost/LightGBM propensity scoring models over 10M+ monthly active users across 44 behavioral segments, powering WhatsApp nudge campaigns with a 3–4% customer interaction rate lift.
+- Engineered end-to-end campaign automation pipeline (Axiom API + SQL + Databricks), eliminating 2 hrs of daily manual processing — saving 500+ engineering hours/year.
+- Built an AI-powered NLP-to-SQL-to-Databricks automation POC with human SQL review, safe Spark SQL validation, Databricks sample execution, notebook generation, scheduled job creation, and audit logs.
+- Integrated LLM-assisted content generation (Claude API) for personalised nudge copy; deployed Power BI dashboards tracking 20+ KPIs for product heads and analytics leadership.
 
 ## Stack
-Python · SQL · Scikit-learn · NLP · AWS · Power BI · REST APIs · A/B Testing · Feature Engineering · Statistical Modeling
+Python · SQL · XGBoost · LightGBM · Databricks · Claude API · Power BI · Axiom API

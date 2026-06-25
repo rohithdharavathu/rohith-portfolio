@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import React, { useRef } from "react";
 import { useScroll, useTransform, motion, MotionValue } from "framer-motion";
 
@@ -93,3 +93,4 @@ export const Card = ({
     </motion.div>
   );
 };
+
