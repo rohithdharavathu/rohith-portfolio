@@ -162,8 +162,8 @@ Heading: **About**
 ### 10.2 Papers
 - Sub-heading: **Papers** (anchor `#papers`)
   - 2024 · Detection of Mental Illness from Social Media Text · IEEE ICCCNT 2024, IIT Mandi
-  - 2023 · An Empirical Comparative Study of ML Algorithms for Telugu News Classification · Springer, ICACECS 2023
-  - 2023 · Comparative Analysis of Speech Synthesis Models · Springer, SSCI 2023
+  - 2023 · An Empirical Comparative Study of ML Algorithms for Telugu News Classification · ICACECS 2023, Atlantis Press (Springer Nature)
+  - 2023 · A Comparative Study of TTS Models and Vocoder Combinations for High-Quality Synthesized Speech · IEEE ICECA 2023
 - No paper links yet: show titles and venues without links.
 
 ### 10.3 How this site was built

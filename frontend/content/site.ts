@@ -432,13 +432,13 @@ const papers: readonly Paper[] = [
     id: 'paper-2',
     year: '2023',
     title: 'An Empirical Comparative Study of ML Algorithms for Telugu News Classification',
-    venue: 'Springer, ICACECS 2023',
+    venue: 'ICACECS 2023, Atlantis Press (Springer Nature)',
   },
   {
     id: 'paper-3',
     year: '2023',
-    title: 'Comparative Analysis of Speech Synthesis Models',
-    venue: 'Springer, SSCI 2023',
+    title: 'A Comparative Study of TTS Models and Vocoder Combinations for High-Quality Synthesized Speech',
+    venue: 'IEEE ICECA 2023',
   },
 ];
 
