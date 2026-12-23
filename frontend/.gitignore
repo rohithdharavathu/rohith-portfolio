@@ -15,6 +15,7 @@
 
 # next.js
 /.next/
+/.next-e2e/
 /out/
 
 # production
@@ -39,3 +40,18 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# local logs
+/.logs/
+
+# the port of this worktree's end-to-end server (playwright.config.ts)
+/.e2e-port
+
+# round-4 Lighthouse reports
+/lighthouse-*.json

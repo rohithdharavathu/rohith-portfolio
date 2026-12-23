@@ -1,0 +1,703 @@
+/*
+ * The header, search, menus, the welcome dialog, the switch and the small controls: brief
+ * section 8 interactions 1, 2, 3, 4, 7, 8, 10, 11, 12a and 13. Owned by the Interactions part.
+ * Under reduced motion the site's guard in app/globals.css cuts every transition and animation
+ * here to nothing, so things change at once; the hold fill and the jump ring keep their timing
+ * (HoldButton.tsx, below).
+ */
+@layer components {
+  /* Header. It is sticky, so a landing scrolled into view stops below its 73 px, with 16 px of air. */
+  html:has(.site-header) {
+    scroll-padding-top: 89px;
+  }
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: 1px solid var(--color-line);
+    background: var(--color-bg);
+  }
+  .site-header__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 14px 16px;
+  }
+  @media (width >= 600px) {
+    .site-header__row {
+      gap: 16px;
+      padding-inline: var(--spacing-inset);
+    }
+  }
+  .site-header__name {
+    position: relative;
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  /* Fitts's law, 44 px targets (decision D53): the name's hit area reaches 12 px above and below
+     its text, into the header row's padding, so the text and the row stay as they are. */
+  .site-header__name::before {
+    position: absolute;
+    inset: -12px 0;
+    content: '';
+  }
+  .site-header__name-long {
+    display: none;
+  }
+  @media (width >= 600px) {
+    .site-header__name-long {
+      display: inline;
+    }
+    .site-header__name-short {
+      display: none;
+    }
+  }
+  .site-header__tools {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  @media (width >= 600px) {
+    .site-header__tools {
+      gap: 8px;
+    }
+  }
+  .site-header__resume {
+    display: none;
+  }
+  @media (width >= 1000px) {
+    .site-header__resume {
+      display: inline-block;
+    }
+    .site-header__phone-menu {
+      display: none;
+    }
+  }
+
+  /* Nav and interaction 4, tab pill glide: the pill slides and resizes with the spring easing. */
+  .site-nav {
+    position: relative;
+    display: none;
+    gap: 2px;
+  }
+  @media (width >= 1000px) {
+    .site-nav {
+      display: flex;
+    }
+  }
+  .site-nav__pill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    border-radius: 9999px;
+    background: var(--color-skeleton);
+    opacity: 0;
+    transition:
+      left 0.42s var(--ease-spring),
+      width 0.42s var(--ease-spring),
+      opacity 0.2s;
+  }
+  .site-nav__pill[data-shown] {
+    opacity: 1;
+  }
+  .site-nav__link {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    min-height: var(--size-target);
+    align-items: center;
+    padding: 0 14px;
+    border-radius: 9999px;
+    font-size: 15px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .site-nav__link[aria-current='page'] {
+    font-weight: 600;
+  }
+
+  /* Goal-gradient: the bar under the header fills as sections are built. */
+  .site-progress {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 3px;
+  }
+  .site-progress::after {
+    display: block;
+    width: var(--progress, 0%);
+    height: 100%;
+    background: var(--color-claude);
+    content: '';
+    transition: width 0.6s cubic-bezier(0.3, 1, 0.4, 1);
+  }
+
+  /*
+   * Interaction 8, search expand. From 760 px the 44 px button grows to the left into a 280 px
+   * field over whatever sits there, and the results drop below it. Under 760 px the button stays
+   * in place and the field and results drop below the header, so the switch stays in view.
+   */
+  .search {
+    position: relative;
+    flex: none;
+    width: var(--size-target);
+    height: var(--size-target);
+  }
+  .search__bar {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 2;
+    display: flex;
+    width: var(--size-target);
+    height: var(--size-target);
+    align-items: center;
+    border-radius: 22px;
+    transition:
+      width 0.35s cubic-bezier(0.3, 1.2, 0.5, 1),
+      background-color 0.2s;
+  }
+  .search[data-open] .search__bar {
+    width: 280px;
+    background: var(--color-soft);
+  }
+  .search__button {
+    position: relative;
+    z-index: 1;
+    border-radius: 22px;
+  }
+  .search__input {
+    width: 0;
+    min-width: 0;
+    height: 100%;
+    flex: 1;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 16px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .search[data-open] .search__input {
+    padding-right: 14px;
+    opacity: 1;
+  }
+  .search__input::placeholder {
+    color: var(--color-muted);
+  }
+  .search__input::-webkit-search-cancel-button {
+    appearance: none;
+  }
+  @media (width >= 760px) {
+    .search__input {
+      outline: none;
+    }
+    .search__bar:has(.search__input:focus-visible) {
+      outline: 3px solid var(--color-claude);
+      outline-offset: 3px;
+    }
+  }
+  .search__panel {
+    position: absolute;
+    top: calc(var(--size-target) + 8px);
+    right: 0;
+    z-index: 3;
+    width: min(340px, calc(100vw - 32px));
+    padding: 10px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-bg);
+    box-shadow: var(--shadow-panel);
+    animation: rd-drop 0.22s ease;
+  }
+  /* Under 760 px: one sheet under the header, the field at its top and the results under it. */
+  @media (width < 760px) {
+    .search,
+    .search__bar,
+    .search[data-open] .search__bar {
+      position: static;
+      width: var(--size-target);
+      background: none;
+    }
+    .search__input {
+      position: absolute;
+      top: calc(100% + 18px);
+      right: 26px;
+      left: 26px;
+      z-index: 4;
+      display: none;
+      width: auto;
+      height: var(--size-target);
+      padding: 0 16px;
+      border-radius: 22px;
+      background: var(--color-soft);
+    }
+    .search[data-open] .search__input {
+      display: block;
+      padding-right: 16px;
+    }
+    .search__panel {
+      top: calc(100% + 8px);
+      right: 16px;
+      left: 16px;
+      width: auto;
+      padding-top: calc(var(--size-target) + 18px);
+    }
+  }
+  @media (600px <= width < 760px) {
+    .search__input {
+      right: calc(var(--spacing-inset) + 10px);
+      left: calc(var(--spacing-inset) + 10px);
+    }
+    .search__panel {
+      right: var(--spacing-inset);
+      left: var(--spacing-inset);
+    }
+  }
+  .search__label {
+    margin: 0;
+    padding: 4px 6px;
+    color: var(--color-muted);
+    font-size: 13px;
+  }
+  .search__status:empty {
+    display: none;
+  }
+  .search__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 4px;
+  }
+  .search__chip {
+    min-height: var(--size-target);
+    padding: 0 14px;
+    border: 1px solid var(--color-line);
+    border-radius: 9999px;
+    background: var(--color-bg);
+    font-size: 14px;
+  }
+  .search__chip:hover {
+    background: var(--color-soft);
+  }
+  .search__results {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Results and menu items stack edge to edge, so each is 48 px tall: a 44 px target with room
+     on both sides, which the row next to it cannot take (decision D53). */
+  .search__result {
+    display: flex;
+    width: 100%;
+    min-height: 48px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: var(--radius-button);
+    background: none;
+    font-size: 15px;
+    text-align: left;
+  }
+  .search__result:hover,
+  .search__result:focus-visible {
+    background: var(--color-soft);
+  }
+  .search__where {
+    flex: none;
+    color: var(--color-muted);
+    font-size: 13px;
+  }
+  @keyframes rd-drop {
+    from {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+    }
+  }
+
+  /* Interaction 7, origin-aware menu: scales from 0.82 around the button's centre (Menu.tsx sets it). */
+  .menu {
+    position: fixed;
+    z-index: 30;
+    display: flex;
+    min-width: 220px;
+    flex-direction: column;
+    padding: 6px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-bg);
+    box-shadow: var(--shadow-panel);
+    animation: rd-menu-in 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+  }
+  .menu__item {
+    /* 48 px, as the search results above (decision D53). */
+    min-height: 48px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--radius-button);
+    background: none;
+    font-size: 15px;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .menu__item:hover,
+  .menu__item:focus-visible {
+    background: var(--color-soft);
+  }
+  .menu__separator {
+    margin: 4px 6px;
+    border-top: 1px solid var(--color-line);
+  }
+  @keyframes rd-menu-in {
+    from {
+      opacity: 0;
+      transform: scale(0.82);
+    }
+  }
+
+  /* Interaction 13, crossfade icons with blur. */
+  .crossfade {
+    display: inline-grid;
+    place-items: center;
+  }
+  .crossfade__icon {
+    display: inline-grid;
+    grid-area: 1 / 1;
+    transition:
+      opacity 0.25s,
+      filter 0.25s,
+      scale 0.25s;
+  }
+  .crossfade__icon--to,
+  .crossfade[data-swapped] .crossfade__icon--from {
+    opacity: 0;
+    filter: blur(6px);
+    scale: 0.6;
+  }
+  .crossfade[data-swapped] .crossfade__icon--to {
+    opacity: 1;
+    filter: none;
+    scale: 1;
+  }
+
+  /* The recruiter switch and interaction 1, toggle squash. */
+  .recruiter-switch {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-muted);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  @media (width >= 600px) {
+    .recruiter-switch {
+      gap: 8px;
+      font-size: 14px;
+    }
+  }
+  .recruiter-switch__label--long {
+    display: none;
+  }
+  @media (width >= 600px) {
+    .recruiter-switch__label--long {
+      display: inline;
+    }
+    .recruiter-switch__label--short {
+      display: none;
+    }
+  }
+  .recruiter-switch__track {
+    position: relative;
+    width: 52px;
+    height: 30px;
+    flex: none;
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--color-skeleton);
+  }
+  /* A 44 px tall hit area around the 30 px track (Fitts's law). */
+  .recruiter-switch__track::before {
+    position: absolute;
+    inset: -7px 0;
+    content: '';
+  }
+  .recruiter-switch__knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 9999px;
+    background: var(--color-ink);
+    transition: left 0.32s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+  .recruiter-switch__knob[data-squash] {
+    animation: rd-squash 0.32s ease;
+  }
+  .recruiter-switch__track[aria-checked='true'] {
+    background: var(--color-blue);
+  }
+  .recruiter-switch__track[aria-checked='true'] .recruiter-switch__knob {
+    left: 25px;
+    background: var(--color-white);
+  }
+  @keyframes rd-squash {
+    40% {
+      scale: 1.45 0.72;
+    }
+    70% {
+      scale: 0.92 1.08;
+    }
+  }
+
+  /* Welcome dialog. Shown by CSS before hydration when the boot script set data-gate="ask". */
+  .welcome {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 16px;
+    border: 0;
+    background: rgb(255 255 255 / 0.72);
+    backdrop-filter: blur(2px);
+    color: var(--color-ink);
+  }
+  .welcome[open],
+  html[data-gate='ask'] .welcome {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: grid;
+    place-items: center;
+  }
+  .welcome::backdrop {
+    background: transparent;
+  }
+  /* Stage the focus: while the dialog asks, only the faint copy of the intro shows behind it. */
+  html[data-gate='ask'] .site-header,
+  html[data-gate='ask'] .tour-main {
+    visibility: hidden;
+  }
+  .welcome__ghost {
+    position: absolute;
+    top: 18vh;
+    left: clamp(16px, 6vw, 80px);
+    right: clamp(16px, 6vw, 80px);
+    max-width: 1180px;
+  }
+  .welcome__ghost::before {
+    color: var(--color-skeleton);
+    content: attr(data-ghost);
+    font-size: clamp(36px, 5vw, 68px);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.028em;
+  }
+  .welcome__card {
+    position: relative;
+    display: flex;
+    width: min(720px, 100%);
+    flex-direction: column;
+    gap: 12px;
+    padding: clamp(24px, 4vw, 44px);
+    border: 1px solid var(--color-line);
+    border-radius: 16px;
+    background: var(--color-bg);
+    box-shadow: 0 24px 60px rgb(22 22 63 / 0.16);
+  }
+  .welcome__heading {
+    margin: 0;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+  .welcome__line {
+    margin: 0 0 10px;
+    color: var(--color-muted);
+    font-size: 17px;
+  }
+  .welcome__option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 24px;
+    border: 1.5px solid var(--color-ink);
+    border-radius: var(--radius-panel);
+    background: var(--color-bg);
+    color: var(--color-ink);
+    text-align: left;
+    text-decoration: none;
+  }
+  /* Von Restorff: the one blue option. */
+  .welcome__option--hire {
+    border-color: var(--color-blue);
+    background: var(--color-blue);
+    color: var(--color-white);
+  }
+  .welcome__option-text b {
+    display: block;
+    font-size: 21px;
+    font-weight: 600;
+  }
+  .welcome__option-text small {
+    font-size: 15px;
+  }
+  .welcome__cursors {
+    display: flex;
+    gap: 2px;
+  }
+  .welcome__cursor--claude {
+    color: var(--color-claude);
+  }
+  .welcome__cursor--codex {
+    color: var(--color-codex);
+  }
+  .welcome__cursor--gemini {
+    color: var(--color-gemini);
+  }
+  .welcome__footer {
+    margin: 8px 0 0;
+    color: var(--color-muted);
+    font-size: 14px;
+  }
+
+  /* Interaction 2, hold to confirm: HoldButton.tsx sweeps the fill each frame. */
+  .hold-button {
+    position: relative;
+    min-height: var(--size-target);
+    overflow: hidden;
+    padding: 0 16px;
+    border: 1px solid var(--color-line);
+    border-radius: 9999px;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-size: 14px;
+    touch-action: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .hold-button__fill {
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--color-claude) 22%, transparent);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  .hold-button__label {
+    position: relative;
+  }
+
+  .copy-button {
+    display: inline-flex;
+    min-height: var(--size-button);
+    align-items: center;
+    gap: 8px;
+    padding: 0 16px 0 12px;
+    border: 1px solid var(--color-line);
+    border-radius: 9999px;
+    background: var(--color-bg);
+    font-size: 15px;
+  }
+
+  /* Interaction 10, pulse to confirm: an expanding violet ring (pulse.ts sets data-pulse). */
+  [data-pulse] {
+    animation: rd-pulse 0.55s ease;
+  }
+  @keyframes rd-pulse {
+    from {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-claude) 55%, transparent);
+    }
+    to {
+      box-shadow: 0 0 0 16px transparent;
+    }
+  }
+
+  /* Interaction 3, magnetic button: magnet.ts moves the inner button with `translate`. */
+  .magnetic > .button-primary {
+    transition: translate 0.2s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+
+  /*
+   * Interaction 12a, expand the same element: the row grows in place (0fr to 1fr, 450 ms), then
+   * its content is hidden once closed. Interaction 11, stage the focus: while one project is
+   * open, the others fade to 40%.
+   */
+  .expand-item {
+    transition: opacity 0.3s;
+  }
+  .expand-group[data-focusing] .expand-item:not([data-open]) {
+    opacity: 0.4;
+  }
+  .expand-toggle {
+    display: inline-flex;
+    min-height: var(--size-target);
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-claude);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .expand-toggle__chevron {
+    transition: rotate 0.3s;
+  }
+  .expand-toggle[aria-expanded='true'] .expand-toggle__chevron {
+    rotate: 180deg;
+  }
+  .expand-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.45s cubic-bezier(0.3, 1, 0.4, 1),
+      visibility 0s 0.45s;
+  }
+  .expand-panel[data-open] {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition:
+      grid-template-rows 0.45s cubic-bezier(0.3, 1, 0.4, 1),
+      visibility 0s;
+  }
+  .expand-panel__inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Interaction 11 for search jumps: JumpRing.tsx draws this over the target for 1.6 s. */
+  .jump-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 65;
+    border-radius: var(--radius-panel);
+    box-shadow: 0 0 0 3px var(--color-claude);
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+  }
+  .jump-ring[data-fading] {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .jump-ring[data-fading] {
+      opacity: 1;
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "what": "First-load JS of \"/\" on an empty page: create-next-app --empty, no site code",
+  "next": "16.5.3",
+  "bundler": "Turbopack (next build default)",
+  "gzipLevel": 6,
+  "measuredAt": "2026-12-21T20:25:38.038Z",
+  "scripts": 5,
+  "raw": 458697,
+  "gzip": 136735
+}

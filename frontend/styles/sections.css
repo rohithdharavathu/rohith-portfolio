@@ -1,0 +1,587 @@
+/* Section layouts (brief section 5). Owned by the Sections part. */
+@layer components {
+  .tour-main {
+    position: relative;
+  }
+
+  .build-section {
+    display: flex;
+    min-height: calc(100dvh - 73px);
+    max-width: calc(var(--container-content) + 2 * var(--spacing-inset));
+    flex-direction: column;
+    padding: clamp(28px, 5vh, 56px) var(--spacing-inset) 28px;
+    outline: none;
+  }
+  /* The intro and Off the clock run out to the header's right edge: their content may be 1760 px
+     wide, so on screens up to 1920 px their right edge lines up with the header's; wider screens
+     keep a 1920 px section, left-aligned like the others (decision D54). */
+  .build-section:is([data-section='intro'], [data-section='off-the-clock']) {
+    max-width: calc(1760px + 2 * var(--spacing-inset));
+  }
+
+  /* Typed headings keep their final size while the tour types them (decision D39). The slot lays
+     the whole heading out invisibly from data-reserve, in the same grid cell as the typed heading,
+     so an empty heading moves nothing below or beside it. */
+  .heading-slot {
+    display: grid;
+    margin: 0 0 24px;
+  }
+  .heading-slot::before {
+    content: attr(data-reserve);
+    visibility: hidden;
+  }
+  .heading-slot::before,
+  .section__heading {
+    grid-area: 1 / 1;
+    font-size: var(--text-section);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+  .section__heading {
+    /* Room for the caret after the last letter, so the slot never grows while the caret shows. */
+    margin: 0 -0.2em 0 0;
+  }
+
+  /* Intro */
+  .intro {
+    /* Gemini drags the button off to the right while the intro clears; on a phone that would
+       scroll the page sideways for a moment. */
+    overflow-x: clip;
+  }
+  .intro__grid {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: clamp(24px, 4vw, 64px);
+  }
+  @media (width >= 760px) {
+    .intro__grid {
+      /* The portrait's column is the portrait itself, no taller than 68% of the screen and at most
+         600 px wide; the text takes the rest and stays the wider (decision D54). Its share is 35%
+         of the width less the gap, as the brief's 1.3fr and 0.7fr gave it, and 42% from 1280 px
+         and on screens taller than wide: on a landscape tablet a wider portrait would wrap the
+         intro's text onto a seventh line and push the page past one screen. */
+      --portrait-share: calc((100% - clamp(24px, 4vw, 64px)) * 0.35);
+      grid-template-columns: minmax(0, 1fr) min(var(--portrait-share), calc(68dvh * 0.8), 600px);
+      /* As the demo: on wider screens the text and the portrait sit in the middle of the screen. */
+      align-content: stretch;
+      align-items: center;
+    }
+  }
+  @media (width >= 1280px), (width >= 760px) and (orientation: portrait) {
+    .intro__grid {
+      --portrait-share: 42%;
+    }
+  }
+  .intro__lines {
+    margin: 0;
+    font-size: var(--text-intro);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.028em;
+  }
+  /* Each line keeps its final size while it is typed or deleted (decision D39). */
+  .intro__line {
+    display: grid;
+  }
+  .intro__line::before {
+    content: attr(data-reserve);
+    visibility: hidden;
+  }
+  .intro__line::before,
+  .intro__shown {
+    grid-area: 1 / 1;
+  }
+  /* The caret takes no width, so a full line with its caret never wraps onto a new line. */
+  .intro__caret {
+    display: inline-block;
+    width: 0;
+  }
+  .intro__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 26px;
+    margin-top: 36px;
+  }
+  .intro__caption {
+    max-width: 380px;
+    margin: 0;
+    color: var(--color-muted);
+  }
+  .intro__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    margin: 22px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .intro__legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-muted);
+    font-size: 15px;
+  }
+  .intro__skip-row {
+    margin: 26px 0 0;
+  }
+  .intro__skip-row .text-link {
+    color: var(--color-muted);
+    border-bottom-color: var(--color-line);
+    font-size: 15px;
+  }
+  /* The portrait frame (4:5 from styles/effects.css): at most 300 px wide on phones; on wider
+     screens its column in .intro__grid (decision D54), and never taller than 68% of the screen. */
+  .intro__portrait {
+    width: 100%;
+    max-width: 300px;
+    justify-self: center;
+  }
+  @media (width >= 760px) {
+    .intro__portrait {
+      max-width: calc(68dvh * 0.8);
+    }
+  }
+
+  /* Experience: a timeline line on the left with a dot at each employer. */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-left: 6px;
+    padding-left: 28px;
+    border-left: 2px solid var(--color-line);
+  }
+  .timeline__role {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 16px;
+  }
+  .timeline__role::before {
+    position: absolute;
+    top: 13px;
+    left: -35px;
+    width: 12px;
+    height: 12px;
+    border-radius: 9999px;
+    background: var(--color-ink);
+    content: '';
+  }
+  .timeline__item + .timeline__role {
+    margin-top: 22px;
+  }
+  .timeline__role p {
+    margin: 0;
+  }
+  .timeline__company {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 600;
+  }
+  .timeline__item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px 56px;
+    padding: 18px 0 22px;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .timeline__item:last-child {
+    border-bottom: 0;
+  }
+  @media (width >= 900px) {
+    .timeline__item {
+      grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+    }
+  }
+  .timeline__name {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .timeline__text p {
+    margin: 0 0 6px;
+  }
+
+  /* Projects: four rows split by hairlines. */
+  .projects {
+    border-bottom: 1px solid var(--color-line);
+  }
+  .project {
+    border-top: 1px solid var(--color-line);
+  }
+  .project__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px 44px;
+    padding: 18px 0;
+    align-items: start;
+  }
+  @media (width >= 900px) {
+    .project__row {
+      grid-template-columns: minmax(0, 280px) minmax(0, 1fr) 192px;
+    }
+  }
+  .project__title h3 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .project__body p {
+    margin: 0 0 6px;
+    max-width: 66ch;
+  }
+  /* The thumbnail: 192 × 112 beside the row, full width on phones. */
+  .project__thumb {
+    width: 100%;
+  }
+  @media (width >= 900px) {
+    .project__thumb {
+      width: 192px;
+    }
+  }
+  .project__thumb-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 192 / 112;
+    border-radius: 8px;
+  }
+  .thumb-ground {
+    fill: var(--color-soft);
+  }
+  .thumb-paper {
+    fill: var(--color-bg);
+    stroke: var(--color-ink);
+    stroke-opacity: 0.32;
+  }
+  .thumb-text,
+  .thumb-title,
+  .thumb-arrow,
+  .thumb-grid,
+  .thumb-mark,
+  .thumb-trail {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .thumb-text {
+    stroke: var(--color-ink);
+    stroke-opacity: 0.35;
+    stroke-width: 3;
+  }
+  .thumb-text--thin {
+    stroke-opacity: 0.28;
+    stroke-width: 2.4;
+  }
+  .thumb-title {
+    stroke: var(--color-ink);
+    stroke-opacity: 0.75;
+    stroke-width: 5;
+  }
+  .thumb-arrow {
+    stroke: var(--color-ink);
+    stroke-opacity: 0.45;
+    stroke-width: 1.4;
+  }
+  .thumb-grid {
+    stroke: var(--color-ink);
+    stroke-opacity: 0.2;
+  }
+  .thumb-mark {
+    stroke: var(--color-gemini);
+    stroke-width: 2;
+  }
+  .thumb-trail {
+    stroke: var(--color-gemini);
+    stroke-width: 1.6;
+    stroke-dasharray: 3 3;
+  }
+  .thumb-accent {
+    fill: var(--color-gemini);
+  }
+  .thumb-bar {
+    fill: var(--color-ink);
+    fill-opacity: 0.18;
+  }
+  .thumb-dot,
+  .thumb-head {
+    fill: var(--color-ink);
+    fill-opacity: 0.45;
+  }
+  .thumb-ink {
+    fill: var(--color-ink);
+  }
+  .thumb-cursor {
+    stroke: var(--color-white);
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+  }
+  .thumb-cursor--claude {
+    fill: var(--color-claude);
+  }
+  .thumb-cursor--codex {
+    fill: var(--color-codex);
+  }
+  .thumb-cursor--gemini {
+    fill: var(--color-gemini);
+  }
+  .steps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 4px 0 22px;
+    list-style: none;
+  }
+  .steps__step {
+    padding: 8px 12px;
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    background: var(--color-soft);
+    font-size: 14px;
+  }
+  .steps__arrow {
+    color: var(--color-muted);
+  }
+
+  /* Off the clock: the heading with its line beside it, then the gallery. */
+  .off-the-clock__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 24px;
+  }
+  .off-the-clock__line {
+    margin: 0 0 24px;
+    color: var(--color-muted);
+  }
+
+  /* About */
+  .about__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px 72px;
+    align-items: start;
+  }
+  @media (width >= 900px) {
+    .about__top {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    }
+  }
+  .about__bio {
+    max-width: 38ch;
+    margin: 0 0 30px;
+    font-size: var(--text-bio);
+    line-height: 1.38;
+    letter-spacing: -0.012em;
+  }
+  .about__education {
+    max-width: 520px;
+    padding: 16px 0;
+    border-top: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .about__education h3 {
+    margin: 0 0 6px;
+    font-weight: 600;
+  }
+  .about__degree {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+  }
+  /* The portrait frame (4:5 from styles/effects.css): at most 260 px wide on phones, below the
+     education box; on wider screens the 0.75fr column, and never taller than 58% of the screen. */
+  .about__portrait {
+    width: 100%;
+    max-width: 260px;
+  }
+  @media (width >= 900px) {
+    .about__portrait {
+      max-width: calc(58dvh * 0.8);
+      justify-self: center;
+    }
+  }
+  .about__subheading {
+    margin: 64px 0 18px;
+    font-size: var(--text-subsection);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .papers {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .papers__item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px 20px;
+    padding: 18px 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .papers__item:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+  @media (width >= 760px) {
+    .papers__item {
+      grid-template-columns: 110px minmax(0, 1fr);
+    }
+  }
+  .papers__year {
+    color: var(--color-muted);
+    font-size: 15px;
+  }
+  .papers__title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+  }
+  .how-built__lead {
+    max-width: 62ch;
+    margin: 0 0 30px;
+    font-size: 18px;
+  }
+  .how-built__columns,
+  .how-built__flow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 36px;
+  }
+  @media (width >= 900px) {
+    .how-built__columns,
+    .how-built__flow {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .how-built__column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 18px;
+    border-top: 3px solid var(--rule);
+  }
+  .how-built__title {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 600;
+  }
+  .how-built__column p {
+    margin: 0;
+  }
+  .how-built__steps {
+    margin-top: 34px;
+  }
+  .how-built__flow {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  .how-built__flow li {
+    padding-top: 12px;
+    border-top: 1px solid var(--color-line);
+    font-weight: 500;
+  }
+  .how-built__flow li::before {
+    display: block;
+    color: var(--color-muted);
+    content: counter(step);
+    counter-increment: step;
+    font-size: 13px;
+    font-weight: 400;
+  }
+  .contact__line {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 17px;
+  }
+  .contact__email {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    margin: 22px 0 28px;
+  }
+  .contact__address {
+    position: relative;
+    border-bottom: 2px solid currentColor;
+    font-size: clamp(20px, 2.4vw, 32px);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+  /* Fitts's law, 44 px targets (decision D53): at 20 px type the address is 32 px tall, so its
+     hit area reaches 9 px above and below it, into the space around the email row. */
+  .contact__address::before {
+    position: absolute;
+    inset: -9px 0;
+    content: '';
+  }
+  .contact__links {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px 30px;
+  }
+  @media (width >= 760px) {
+    .contact__links {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .contact__link {
+    display: flex;
+    min-height: var(--size-target);
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 14px;
+    border-top: 1px solid var(--color-line);
+    text-decoration: none;
+  }
+  .contact__link small {
+    color: var(--color-muted);
+    font-size: 13px;
+  }
+  .contact__link b {
+    font-size: 18px;
+    font-weight: 500;
+  }
+  .contact__closing {
+    margin: 28px 0 0;
+    font-size: 18px;
+  }
+
+  /* Footer row: the next button on the left, the "Built by" strip on the right. */
+  .section-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: auto;
+    padding-top: 28px;
+  }
+  .section-footer--end {
+    justify-content: flex-end;
+  }
+  .section-footer__built {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    color: var(--color-muted);
+    font-size: var(--text-meta);
+  }
+  .section-footer__badges {
+    display: flex;
+    gap: 6px;
+  }
+}

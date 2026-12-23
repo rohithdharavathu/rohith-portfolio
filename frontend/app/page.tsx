@@ -1,39 +1,41 @@
-﻿import { AgentProvider } from '@/components/agent/AgentContext';
-import AgentModal from '@/components/agent/AgentModal';
-import AgentTrigger from '@/components/agent/AgentTrigger';
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
-import Hero from '@/components/sections/Hero';
-import About from '@/components/sections/About';
-import Experience from '@/components/sections/Experience';
-import Projects from '@/components/sections/Projects';
-import Skills from '@/components/sections/Skills';
-import Publications from '@/components/sections/Publications';
-import AgentSection from '@/components/sections/AgentSection';
-import ResumeDownload from '@/components/sections/ResumeDownload';
-import Contact from '@/components/sections/Contact';
-import ErrorBoundary from '@/components/ui/ErrorBoundary';
-import CustomCursor from '@/components/ui/CustomCursor';
+/**
+ * "/" : the tour (brief section 3). Static: the ?view=resume redirect is in next.config.ts, so
+ * nothing here reads the query. Each slot below belongs to one part; this file itself is shared
+ * and changes go through the integrator.
+ */
+import type { Metadata } from 'next';
+import { preload } from 'react-dom';
+import { WelcomeDialog } from '@/components/interactions/gate/WelcomeDialog';
+import { Header } from '@/components/interactions/header/Header';
+import { TourSections } from '@/components/sections';
+import { AgentLayer } from '@/components/tour/AgentLayer';
+import { TourProvider } from '@/components/tour/TourProvider';
+import { site } from '@/content/site';
+import { ROUTES } from '@/lib/routes';
 
-export default function Home() {
+// A page's openGraph replaces the layout's, so each page sets the whole object (decision D27).
+export const metadata: Metadata = {
+  title: { absolute: site.meta.homeTitle },
+  alternates: { canonical: ROUTES.home },
+  openGraph: {
+    type: 'website',
+    title: site.meta.ogTitle,
+    description: site.meta.ogDescription,
+    url: ROUTES.home,
+  },
+};
+
+export default function HomePage() {
+  // The portrait photo is preloaded on "/" (brief section 10); PortraitSlot fetches it at mount.
+  preload(site.assets.portraitColour.src, { as: 'image', fetchPriority: 'high' });
   return (
-    <AgentProvider>
-      <Navbar />
-      <main>
-        <ErrorBoundary><Hero /></ErrorBoundary>
-        <ErrorBoundary><Experience /></ErrorBoundary>
-        <ErrorBoundary><Projects /></ErrorBoundary>
-        <ErrorBoundary><AgentSection /></ErrorBoundary>
-        <ErrorBoundary><ResumeDownload /></ErrorBoundary>
-        <ErrorBoundary><About /></ErrorBoundary>
-        <ErrorBoundary><Skills /></ErrorBoundary>
-        <ErrorBoundary><Publications /></ErrorBoundary>
-        <ErrorBoundary><Contact /></ErrorBoundary>
+    <TourProvider>
+      <Header />
+      <main id="main" className="tour-main">
+        <TourSections />
       </main>
-      <Footer />
-      <ErrorBoundary><AgentModal /></ErrorBoundary>
-      <AgentTrigger />
-      <CustomCursor />
-    </AgentProvider>
+      <AgentLayer />
+      <WelcomeDialog />
+    </TourProvider>
   );
 }

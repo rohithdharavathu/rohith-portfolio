@@ -1,0 +1,23 @@
+# README rows: Sections
+
+Owned by the Sections part. The integrator copies these rows into the README tables at merge. Keep one row per item; set Status to "done" once the item works in the running site, and say in Notes how to see it.
+
+## UX laws (brief section 9)
+
+Where a law's examples span parts, every file where they live is listed (decision D41); the Sections part owns the four laws.
+
+| Law | Where it shows (brief) | Files | Status | Notes |
+| --- | --- | --- | --- | --- |
+| Miller's law | Four nav items, four projects, five skill groups | components/sections/Projects.tsx (four projects); components/interactions/header/Nav.tsx (four nav items); app/resume/page.tsx (five skill groups) | done | Projects shows four rows; the header nav has four items from 1000 px; /resume lists five skill groups under Skills. |
+| Law of proximity | Year beside paper, meta under title, stack under description | components/sections/about/Papers.tsx and styles/sections.css (year beside paper, in a 110 px column from 760 px); components/sections/Projects.tsx (meta under title, stack under description) | done | About, Papers: each year sits beside its paper. Projects: the meta line sits under each title and the stack line under each description. tests/e2e/sections-layout.spec.ts checks the year column. |
+| Law of common region | Project rows, résumé columns, dialog box | components/sections/Projects.tsx and styles/sections.css (each project row between hairlines); app/resume/page.tsx and styles/recruiter-view.css (résumé columns); components/interactions/gate/WelcomeDialog.tsx and styles/interactions.css (dialog box) | done | Projects: each row's title, text, steps and thumbnail sit between two hairlines. /resume: the two columns split by a blue rule. "/" on a first visit: the dialog's card. |
+| Visual hierarchy | One large heading per screen, then items, then numbers | components/sections/SectionHeading.tsx and components/sections/Intro.tsx (one large heading per screen); components/sections/Experience.tsx and styles/sections.css (then items: each employer, then its projects); components/fx/charts.tsx (then numbers) | done | Experience: the heading (32 to 48 px), each employer (25 px) with a dot on the timeline, each project (20 px), then its figure with the numbers. |
+
+## Other README notes
+
+- **Headings keep their size while the tour types them (decision D39).** Each section heading sits in a slot (components/sections/SectionHeading.tsx) that lays the whole heading out invisibly from `data-reserve`, in the same grid cell as the typed heading; the intro's two lines do the same in components/sections/Intro.tsx, and the intro caret takes no width. The hidden copies are CSS content with `visibility: hidden`, so they are not page text and screen readers skip them. To see it: `npm run build:driver && npm run test:e2e:driver` runs tests/e2e/sections-reserve.driver.spec.ts, which types each heading and both intro lines at the six widths and fails if anything moves.
+- **The intro button's drag** (brief 6.2 step 4) is the tour engine's: components/sections/Intro.tsx renders `data-away` on the button's outer wrapper from the build state, and `[data-intro-button][data-away]` in styles/tour-engine.css moves the wrapper 240 px right and 90 px down, turns it by -7 degrees and fades it to 40 % over 700 ms at the tour's pace; the button is back at once when the build is completed or reset. The intro clips sideways (`overflow-x: clip` in styles/sections.css), so the drag cannot scroll a phone.
+- **Project thumbnails** are SVG in components/sections/ProjectThumb.tsx, drawn from the descriptions in 02-CONTENT.md section 8, with their colours in styles/sections.css: 192 × 112 beside each row from 900 px, full width below that.
+- **Portrait frames:** Sections sizes them and Effects fills them (4:5 in styles/effects.css). The intro frame is at most 300 px wide on phones and the About frame 260 px; on wider screens each fills its column (0.7fr and 0.75fr) and stops at 68 % and 58 % of the screen height, as in the demo.
+- **Tests:** tests/e2e/sections-overflow.spec.ts (no horizontal scroll in any section at the six widths), tests/e2e/sections-layout.spec.ts (brief section 5 at the six widths, and the headings' names), tests/e2e/sections-keyboard.spec.ts (the section controls with the keyboard alone, tagged @reduced-motion), tests/e2e/contract.spec.ts (the registry hooks, the intro hooks and the dock badges) and tests/e2e/sections-reserve.driver.spec.ts (decision D39).
+- **Known limit:** under 900 px the thumbnails go full width, as the brief and the demo show, so on a 768 px tablet each one is about 690 × 400 px.
