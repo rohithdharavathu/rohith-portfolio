@@ -187,13 +187,13 @@ body { margin: 0; font-family: 'Resume Arial'; font-size: 10pt; line-height: 1.2
 h1, h2, h3, p, ul { margin: 0; }
 h1 { font-size: 18pt; font-weight: 700; line-height: 1.15; }
 h1 + .contact { margin-top: 3pt; }
-h2 { margin: 7pt 0 2.5pt; padding-bottom: 1.5pt; border-bottom: 0.75pt solid #16163f; font-size: 12pt; font-weight: 700; }
-h3 { margin-top: 4pt; font-size: 10pt; font-weight: 400; }
+h2 { margin: 5pt 0 2pt; padding-bottom: 1.5pt; border-bottom: 0.75pt solid #16163f; font-size: 12pt; font-weight: 700; }
+h3 { margin-top: 3pt; font-size: 10pt; font-weight: 400; }
 h3 b { font-size: 10.5pt; }
 h2 + h3 { margin-top: 0; }
 ul { margin: 1.5pt 0 0; padding-left: 13pt; }
 li + li { margin-top: 1pt; }
-.project { margin-top: 3pt; }
+.project { margin-top: 2pt; }
 h2 + .project { margin-top: 0; }
 .line + .line { margin-top: 1.5pt; }
 a { color: inherit; text-decoration: none; }
