@@ -3,7 +3,7 @@
 ## Contact
 - Email: rohith.dharavathu.112@gmail.com
 - Phone: +91-97058 16112
-- LinkedIn: linkedin.com/in/rohithdharavathu
+- LinkedIn: linkedin.com/in/rohith-dharavathu
 - GitHub: github.com/rohithdharavathu
 - Location: Bengaluru, India
 - Patent: IN 202541062271
@@ -54,8 +54,8 @@ Built and deployed an AI-powered NLP-to-SQL Databricks automation platform using
 ## Publications & Patent
 
 1. **Detection of Mental Illness from Social Media Text** — IEEE ICCCNT 2024, IIT Mandi [IEEE Xplore]
-2. **Comparative Study of ML Algorithms for Telugu News Classification** — Springer ICACECS 2023 [Scopus]
-3. **Comparative Analysis of Speech Synthesis Models** — Springer SSCI 2023 [Scopus / Web of Science]
+2. **An Empirical Comparative Study of ML Algorithms for Telugu News Classification** — ICACECS 2023, Atlantis Press (part of Springer Nature)
+3. **A Comparative Study of TTS Models and Vocoder Combinations for High-Quality Synthesized Speech** — IEEE ICECA 2023 [IEEE Xplore]
 4. **Patent**: DevOps Automation using NLP & GenAI — Indian Application No. 202541062271, Filed Jun 2025
 
 ## Technical Skills

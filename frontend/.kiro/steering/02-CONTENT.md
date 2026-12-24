@@ -14,7 +14,7 @@ Writing rules for any text you must write yourself (alt text, aria labels, error
 - **Before:** Software Product Engineer, AI/ML, Trianz, Bengaluru, September 2024 to December 2025
 - **Education:** B.Tech, Computer Science and Engineering (AI), Amrita Vishwa Vidyapeetham, 2024
 - **Email (the only contact address shown):** rohith.dharavathu.112@gmail.com
-- **LinkedIn:** https://www.linkedin.com/in/rohithdharavathu
+- **LinkedIn:** https://www.linkedin.com/in/rohith-dharavathu
 - **GitHub:** https://github.com/rohithdharavathu
 - **Live URL after launch:** https://rohith-portfolio-seven.vercel.app
 
@@ -184,7 +184,7 @@ Heading: **About**
 - Line: Email is the quickest way to reach me.
 - Email shown large: rohith.dharavathu.112@gmail.com, with a button "Copy email" that changes to "Copied".
 - Three links:
-  - LinkedIn · in/rohithdharavathu · Where I post build notes
+  - LinkedIn · in/rohith-dharavathu · Where I post build notes
   - GitHub · rohithdharavathu · Code for the projects
   - Résumé · Recruiter view · One page, with a PDF
 - Closing line: That's the tour. Thanks for watching it build.
@@ -241,7 +241,7 @@ No button at the bottom: About is the end of the tour. The footer strip (section
 - QMon · Experience · qmon llm judge qwen quality closures complaints cqr evaluation hdfc
 - PACE · Experience · pace whatsapp targeting cohorts pyspark databricks axiom sprinklr retention interaction hdfc
 - Adaptive LMS · Experience · lms trianz multi agent langchain aws learning rag knowledge graph
-- Three paper titles · About (Papers) · paper ieee springer nlp classification speech
+- Three paper titles · About (Papers) · paper ieee springer atlantis nlp classification speech tts vocoder
 - Paintings and photographs · Off the clock · painting photography art photos gallery hobbies
 - Contact · About (Get in touch) · email contact hire linkedin github reach
 - How this site was built · About · how built made agents claude codex gemini workflow subagents
