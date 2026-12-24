@@ -415,7 +415,7 @@ const person: Person = {
   before: 'Software Product Engineer, AI/ML, Trianz, Bengaluru, September 2024 to December 2025',
   education: 'B.Tech, Computer Science and Engineering (AI), Amrita Vishwa Vidyapeetham, 2024',
   email: 'rohith.dharavathu.112@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/rohithdharavathu',
+  linkedin: 'https://www.linkedin.com/in/rohith-dharavathu',
   github: 'https://github.com/rohithdharavathu',
   liveUrl: 'https://rohith-portfolio-seven.vercel.app',
   location: 'Bengaluru, India',
@@ -738,7 +738,7 @@ export const site: Site = {
       links: [
         {
           label: 'LinkedIn',
-          text: 'in/rohithdharavathu',
+          text: 'in/rohith-dharavathu',
           note: 'Where I post build notes',
           href: person.linkedin,
         },
